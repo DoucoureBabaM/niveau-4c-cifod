@@ -29,8 +29,8 @@ PWA française de révision des règles de tadjwîd du CIFOD, niveaux 4A, 4B et 
 - Carte « Application » : Installer, Fonctionnalités, Questions fréquentes, À propos, Partager, Confidentialité, Sources.
 
 ## Version courante
-- En ligne (GitHub et Netlify) : **v349** (`CACHE = 'niveau4c-v349-2026-11-28'`). Local, non poussé : **v350** (`CACHE = 'niveau4c-v350-2026-11-28'`).
-- Artefact : **version 511** (identique à v350). Assets de l'artefact : `riwayat_map.json` `/_blob/69610638cb2bd10e259bc7c9de586b24`, police `/_blob/539a5ef52c5fcacc02d32088eed388d1`, `mushaf.json` `/_blob/5e5068f56bc17ed1384de35c469a3a68`, `cadre_mushaf.webp` `/_blob/ec8998d55ba82c1e8a17e3020fe05a90`, `fleuron_mushaf.webp` `/_blob/3ae90cb599580509591b28dd697b404d`, `cartouche_sourate.webp` `/_blob/7f75fceaf7f90a7e87bf4927d1819d63`.
+- En ligne (GitHub et Netlify) : **v350** (`CACHE = 'niveau4c-v350-2026-11-28'`). Local, non poussé : **v351** (`CACHE = 'niveau4c-v351-2026-11-28'`).
+- Artefact : **version 512** (identique à v351). Assets de l'artefact : `riwayat_map.json` `/_blob/69610638cb2bd10e259bc7c9de586b24`, police `/_blob/539a5ef52c5fcacc02d32088eed388d1`, `mushaf.json` `/_blob/5e5068f56bc17ed1384de35c469a3a68`, `cadre_mushaf.webp` `/_blob/ec8998d55ba82c1e8a17e3020fe05a90`, `fleuron_mushaf.webp` `/_blob/3ae90cb599580509591b28dd697b404d`, `cartouche_sourate.webp` `/_blob/7f75fceaf7f90a7e87bf4927d1819d63`.
 - Derniers changements :
   - v298 à v300 : boutons du lecteur et filtres des sourates habillés (`orne_*.webp`, couleurs du cadre sourates).
   - v301 : cadres pour Retour, Quitter (médaillon sous 480 px), Mode mémorisation et boutons d'action des exercices (classe `cadre-pill act`). Choix de réponse et lignes de cartes de l'accueil non habillés.
@@ -77,6 +77,7 @@ PWA française de révision des règles de tadjwîd du CIFOD, niveaux 4A, 4B et 
   - v348 : accueil, « Le Qur’ân » : « avec la traduction et le tafsir abrégé ».
   - v349 : date du jour en haut de l'accueil (`.hm-date`, avant « Niveau ») : grégorienne (« Samedi 28 novembre 2026 », `Intl` fr-FR), hégirienne en français (« 18 Djoumâdâ Al-Âkhirah 1448 H », noms de mois translittérés `MFR`) et en arabe (`MAR`, chiffres arabes, police Scheherazade New : la police Hafs transforme les chiffres en numéros de versets). Calendrier Umm Al-Qurâ (`islamic-umalqura` via `Intl`, hors connexion) ; ligne hégirienne masquée si le navigateur ne connaît pas ce calendrier (`hmHasH`). L'arabe passe à droite (`margin-left:auto`), sous la ligne française sur téléphone.
   - v350 : Paramètres > Affichage, réglage « Date hégirienne » (−1 jour | Normale | +1 jour, `hjOpts`, `setHj`, état `hjOff`, stocké dans `waqf-hijri` `{off}`) + aperçu « Aujourd’hui : … » (`hjToday`). Le décalage s'applique à la date de l'accueil (français et arabe).
+  - v351 : logo de l'en-tête (`logo_psalmodie.webp`) à la taille du médaillon du niveau (`cifod_cercle.webp` + anneau doré) : `clamp(105px, calc(26vw + 9px), 133px)` au lieu de 104 px fixes (105 px à 320-360 px, 110 px à 390 px, 133 px à 768 px).
 - Bouton Retour dans une sourate : masqué si on vient de la liste, gardé sinon (décision de l'utilisateur).
 
 ## Règles de travail
