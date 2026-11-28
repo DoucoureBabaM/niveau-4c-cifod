@@ -329,7 +329,7 @@ Retour
 <button @click="qGoList" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 64px; padding: 10px 0; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; text-align: left; color: var(--ink)"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Alegreya', serif; font-size: 18px; font-weight: 500">Ouvrir le Qur’ân</span><span style="font-size: 14px; font-weight: 500; color: var(--muted)">Les 114 sourates, avec les couleurs du tajwîd</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--muted)"><path d="M9 6l6 6-6 6"></path></svg></button>
 <button @click="qzGo" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 64px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left; color: var(--ink)"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Alegreya', serif; font-size: 18px; font-weight: 500">Trouver la règle dans un verset</span><span style="font-size: 14px; font-weight: 500; color: var(--muted)">{{qzHomeSub}}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--muted)"><path d="M9 6l6 6-6 6"></path></svg></button>
 <template v-if="qHasLast"><button @click="qResume" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 64px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left; color: var(--ink)"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Alegreya', serif; font-size: 18px; font-weight: 500">Reprendre la lecture</span><span style="font-size: 14px; font-weight: 500; color: var(--muted)">{{qLastLabel}}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--muted)"><path d="M9 6l6 6-6 6"></path></svg></button></template>
-<button @click="goImams" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 64px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left; color: var(--ink)"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Alegreya', serif; font-size: 18px; font-weight: 500">Les imams de la lecture</span><span style="font-size: 14px; font-weight: 500; color: var(--muted)">’Âsim, Hafs, Nâfi’, Warch, Qâloûn et Ach-Châtibiy</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--muted)"><path d="M9 6l6 6-6 6"></path></svg></button>
+<button @click="goImams" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 64px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left; color: var(--ink)"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Alegreya', serif; font-size: 18px; font-weight: 500">Les imams de la lecture</span><span style="font-size: 14px; font-weight: 500; color: var(--muted)">’Âsim, Hafs, Nâfi’, Warch, Qâloûn, Abou ’Amr, Ad-Doûriy et Ach-Châtibiy</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--muted)"><path d="M9 6l6 6-6 6"></path></svg></button>
 </section>
 
 <section aria-labelledby="h-comp" style="display: flex; flex-direction: column">
@@ -1761,6 +1761,22 @@ class Component extends DCLogic {
         bio: [
           'Beau-fils (rabîb) de l’imam Nâfi’, Qâloûn bénéficia d’une proximité exceptionnelle avec son maître, devant lequel il récita le Qur’ân d’innombrables fois. Impressionné par la justesse de sa récitation, Nâfi’ lui donna le surnom de « Qâloûn », un mot d’origine grecque (kalon) qui signifie « excellent ».',
           'Grammairien réputé pour sa piété, Qâloûn était presque sourd dans la vie de tous les jours, mais il enseignait le Qur’ân avec une précision remarquable en observant le mouvement des lèvres de ses élèves. Sa transmission, Qâloûn ’an Nâfi’, est aujourd’hui la lecture majoritaire en Libye et en Tunisie.'
+        ] },
+      { id: 'abouamr', name: 'L’imam Abou ’Amr', ar: 'الإمام أبو عمرو البصري', full: 'Abou ’Amr Zabbân Ibn Al-’Alâ’ Ibn ’Ammâr Al-Mâziniy At-Tamîmiy Al-Basriy', role: 'Lecteur',
+        roleLabel: 'L’un des sept grands lecteurs (Al-Qurrâ’ As-Sab’a), imam des lecteurs de Bassora', dates: '68 – 154 H / 688 – 770', place: 'Bassora (Irak)', master: '',
+        summary: 'L’un des sept grands lecteurs, maître de Bassora et grand linguiste.',
+        src: [S.g, S.m, S.sy, S.s7],
+        bio: [
+          'Né à La Mecque et élevé à Bassora, en Irak, Abou ’Amr est, parmi les sept lecteurs, celui qui a reçu le Qur’ân du plus grand nombre de maîtres. Il voyagea pour cela entre La Mecque, Médine, Koufa et Bassora, et étudia notamment auprès de grands Tâbi’oûn comme Moujâhid Ibn Jabr, Sa’îd Ibn Joubayr et Al-Hasan Al-Basriy.',
+          'Il fut l’une des plus grandes autorités de son temps en langue arabe, en grammaire et en poésie, et joignait à ce savoir une profonde piété. Sa lecture se transmit surtout par son disciple Yahyâ Al-Yazîdiy, puis par ses deux rapporteurs les plus connus : Ad-Doûriy et As-Soûsiy.'
+        ] },
+      { id: 'douri', name: 'L’imam Ad-Doûriy', ar: 'الإمام الدوري', full: 'Abou ’Oumar Hafs Ibn ’Oumar Ibn ’Abd Al-’Azîz Ad-Doûriy Al-Azdiy Al-Baghdâdiy', role: 'Rapporteur',
+        roleLabel: 'Rapporteur (Râwî) des lectures d’Abou ’Amr Al-Basriy et d’Al-Kisâ’iy', dates: '150 – 246 H / 767 – 860', place: 'Bagdad (Irak)', master: 'abouamr',
+        summary: 'Rapporteur d’Abou ’Amr et d’Al-Kisâ’iy ; l’un des premiers à réunir les lectures dans un livre.',
+        src: [S.g, S.m, S.sy, S.ty],
+        bio: [
+          'Originaire du quartier d’Ad-Doûr, à Bagdad, Ad-Doûriy fut à son époque le maître des lecteurs du Qur’ân en Irak, et un grammairien réputé. Selon Ibn Al-Jazariy, il fut le premier à réunir les différentes lectures du Qur’ân dans un ouvrage.',
+          'Il perdit la vue vers la fin de sa vie. Des étudiants venaient pourtant de tout le monde musulman pour apprendre auprès de lui, attirés par sa rigueur et sa mémoire. Sa transmission, Ad-Doûriy ’an Abî ’Amr, est aujourd’hui l’une des quatre lectures les plus pratiquées dans le monde, notamment au Soudan, au Tchad, en Somalie et en Érythrée.'
         ] },
       { id: 'chatibi', name: 'L’imam Ach-Châtibiy', ar: 'الإمام الشاطبي', full: 'Abou Al-Qâsim Al-Qâsim Ibn Firroh Ibn Khalaf Ar-Rou’ayniy Ach-Châtibiy Al-Andalousiy', role: 'Codificateur',
         roleLabel: 'Grand savant andalou, poète, codificateur des sept lectures', dates: '538 – 590 H / 1144 – 1194', place: 'Andalousie, Le Caire', master: '',
@@ -5573,12 +5589,13 @@ class Component extends DCLogic {
       ...(() => {
         const L = this.imamsData(); const by = {}; L.forEach((m) => { by[m.id] = m; });
         const short = (m) => m.name.replace(/^L’imam /, '');
-        const node = (m) => ({ short: short(m), sub: m.place.split(' (')[0] + ', ' + m.dates.split(' / ')[0].replace(' (ou 128 H)', ''), here: !!m.here, aria: 'Lire la biographie de ' + m.name, go: () => this.imamOpen(m.id) });
+        const node = (m) => ({ short: short(m), sub: m.place.split(' (')[0] + ', ' + m.dates.split(' / ')[0].replace(' (ou 128 H)', '') + (m.stub ? ' (biographie à venir)' : ''), here: !!m.here, aria: m.stub ? short(m) + ', biographie à venir' : 'Lire la biographie de ' + m.name, go: () => { if (!m.stub) this.imamOpen(m.id); } });
+        const de = (n) => (/^[AEIOUÂÎ]/.test(n) ? 'd’' : 'de ') + n;
         const chains = L.filter((m) => m.role === 'Lecteur').map((m) => ({ m: node(m), kids: L.filter((k) => k.master === m.id).map(node) }));
         return {
           imChains: chains,
-          imList: L.map((m) => ({ id: 'imam-' + m.id, name: m.name, ar: m.ar, full: m.full, roleLabel: m.roleLabel, here: !!m.here, bio: m.bio, src: m.src || [],
-            sub: m.role + (m.master ? ' de ' + short(by[m.master]) : '') + ', ' + m.dates.split(' / ')[0],
+          imList: L.filter((m) => !m.stub).map((m) => ({ id: 'imam-' + m.id, name: m.name, ar: m.ar, full: m.full, roleLabel: m.roleLabel, here: !!m.here, bio: m.bio, src: m.src || [],
+            sub: m.role + (m.master ? ' ' + de(short(by[m.master])) : '') + ', ' + m.dates.split(' / ')[0],
             meta: m.place + ', ' + m.dates })) };
       })(),
       qResume: () => { if (qLast && qLast.s) this.qOpen(qLast.s, qLast.v); },
