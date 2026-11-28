@@ -160,7 +160,7 @@
 @font-face{font-family:'ArPunct';src:url('assets/arpunct.woff2') format('woff2');unicode-range:U+060C,U+061B,U+061F;font-display:swap}
 body{margin:0;background:#F5F6F1}
 /* v340 : la page ne défile plus ; seul #shell défile (barre du bas en sticky, plus de position fixed : bug iPhone) */
-html,body{height:100%;overflow:hidden}
+html,body{height:100%;overflow:hidden;overflow:clip}
 body:has([data-theme="dark"]){background:#0E1424}
 *{box-sizing:border-box}
 button,input{font:inherit;color:inherit}
@@ -247,7 +247,7 @@ nav button:active .tab-ic{transform:scale(.9)}
 <body>
 <div id="app" v-cloak>
 <div id="splash" class="splash" aria-hidden="true"><img src="assets/logo_ouverture.webp" alt="" width="577" height="600" fetchpriority="high" decoding="async"><p lang="ar" dir="rtl">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p><i></i></div>
-<div id="shell" :data-theme="themeName" :style="`${themeVars} padding-top: env(safe-area-inset-top, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); box-sizing: border-box; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; background: var(--bg); color: var(--ink); font-family: 'Alegreya', 'ArPunct', var(--arfont, 'Hafs'), 'Hafs', 'Amiri', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column`">
+<div id="shell" :data-theme="themeName" :style="`${themeVars} padding-top: env(safe-area-inset-top, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); box-sizing: border-box; position: fixed; top: 0; right: 0; bottom: 0; left: 0; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; background: var(--bg); color: var(--ink); font-family: 'Alegreya', 'ArPunct', var(--arfont, 'Hafs'), 'Hafs', 'Amiri', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column`">
 
 <header class="girih" style="border-bottom: 1px solid var(--line)">
 <div class="app-bar" style="max-width: 760px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
@@ -6066,6 +6066,16 @@ if (comp.componentDidMount) comp.componentDidMount();
   window.addEventListener('popstate', function () { fromPop = true; go('home'); fromPop = false; });
 })();
 
+// v361 : la page entière ne doit jamais défiler (c'est #shell qui défile). Sur iPhone, un scrollIntoView
+// pouvait faire monter tout le document : haut de l'écran caché, bande vide sous la barre du bas.
+(function () {
+  const typing = () => { const el = document.activeElement; return !!el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName); };
+  const reset = () => { if ((window.scrollY || document.documentElement.scrollTop || document.body.scrollTop) && !typing()) { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } };
+  window.addEventListener('scroll', reset, { passive: true });
+  document.addEventListener('focusout', function () { setTimeout(reset, 300); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) reset(); });
+  window.addEventListener('pageshow', reset);
+})();
 // Mode hors ligne et mise à jour automatique (v355 : plus de bandeau ni de bouton).
 // La nouvelle version s’installe seule ; la page se recharge quand l’appli passe en arrière-plan,
 // pour ne jamais couper une lecture ou un exercice en cours.
