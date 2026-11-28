@@ -201,7 +201,9 @@ h1,h2,h3{font-weight:700!important;letter-spacing:0!important}
 .prog-row{padding:16px 0;border-top:1px solid var(--line)}.prog-row:first-of-type{border-top:0}
 /* v313 : ouverture, filigrane, retours d’exercices */
 .splash{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:#0E1424;pointer-events:none;transition:opacity .5s ease,visibility .5s;animation:spOut .5s 6s forwards}.splash.out{opacity:0;visibility:hidden}
-.splash p{margin:0;font-family:'Hafs','Amiri Quran',serif;font-size:min(44px,9vw);line-height:1.6;color:#D8B460;text-align:center;animation:spIn .7s ease-out both}
+.splash p{margin:0;font-family:'Hafs','Amiri Quran',serif;font-size:min(36px,7.5vw);line-height:1.6;color:#D8B460;text-align:center;animation:spIn .7s ease-out both}
+.splash img{display:block;width:min(64vw,300px,42vh);height:auto;filter:drop-shadow(0 6px 28px rgba(216,180,96,.28));animation:spLogo .9s ease-out both}
+@keyframes spLogo{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 .splash i{display:block;width:72px;height:1px;background:linear-gradient(90deg,transparent,#D8B460,transparent);animation:spIn .7s .15s ease-out both}
 @keyframes spOut{to{opacity:0;visibility:hidden}}
 @keyframes spIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
@@ -244,7 +246,7 @@ nav button:active .tab-ic{transform:scale(.9)}
 </head>
 <body>
 <div id="app" v-cloak>
-<div id="splash" class="splash" aria-hidden="true"><p lang="ar" dir="rtl">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p><i></i></div>
+<div id="splash" class="splash" aria-hidden="true"><img src="assets/logo_ouverture.webp" alt="" width="577" height="600" fetchpriority="high" decoding="async"><p lang="ar" dir="rtl">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p><i></i></div>
 <div id="shell" :data-theme="themeName" :style="`${themeVars} padding-top: env(safe-area-inset-top, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); box-sizing: border-box; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; background: var(--bg); color: var(--ink); font-family: 'Alegreya', 'ArPunct', var(--arfont, 'Hafs'), 'Hafs', 'Amiri', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column`">
 
 <header class="girih" style="border-bottom: 1px solid var(--line)">
@@ -3257,10 +3259,10 @@ class Component extends DCLogic {
       let spAway = 0, spT = 0;
       const spHide = (sp) => sp.classList.add('out');
       const spShow = () => { const sp = document.getElementById('splash'); if (!sp) return; sp.style.animation = 'none'; sp.classList.remove('out');
-        sp.querySelectorAll('p, i').forEach((x) => { x.style.animation = 'none'; void x.offsetWidth; x.style.animation = ''; });
-        clearTimeout(spT); spT = setTimeout(() => spHide(sp), 1600); };
+        sp.querySelectorAll('img, p, i').forEach((x) => { x.style.animation = 'none'; void x.offsetWidth; x.style.animation = ''; });
+        clearTimeout(spT); spT = setTimeout(() => spHide(sp), 2000); };
       const spArm = (k) => { const sp = document.getElementById('splash'); if (!sp) { if (k < 40) setTimeout(() => spArm(k + 1), 100); return; }
-        const go = () => { spT = setTimeout(() => spHide(sp), 1600); }; if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true }); };
+        const go = () => { spT = setTimeout(() => spHide(sp), 2000); }; if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true }); };
       spArm(0);
       window.addEventListener('pageshow', (e) => { if (e.persisted) spShow(); });
       document.addEventListener('visibilitychange', () => { if (document.hidden) spAway = Date.now(); else { if (spAway && Date.now() - spAway > 30000) spShow(); spAway = 0; } });
