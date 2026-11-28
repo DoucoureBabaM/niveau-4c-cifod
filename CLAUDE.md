@@ -29,7 +29,7 @@ PWA française de révision des règles de tadjwîd du CIFOD, niveaux 4A, 4B et 
 - Carte « Application » : Installer, Fonctionnalités, Questions fréquentes, À propos, Partager, Confidentialité, Sources.
 
 ## Version courante
-- En ligne (GitHub et Netlify) : **v355** (commit `29c6999`, déploiement `ready`). Local, non poussé : **v356** (`CACHE = 'niveau4c-v356-2026-11-28'`).
+- En ligne (GitHub et Netlify) : **v356** (commit `c0f519d`, déploiement `ready`). Local, non poussé : **v357** (`CACHE = 'niveau4c-v357-2026-11-28'`).
 - Artefact : **version 517** (identique à v355 ; l'artefact n'a pas de service worker ni de téléchargement : le bouton d'agenda n'y marche pas). Assets de l'artefact : `riwayat_map.json` `/_blob/69610638cb2bd10e259bc7c9de586b24`, police `/_blob/539a5ef52c5fcacc02d32088eed388d1`, `mushaf.json` `/_blob/5e5068f56bc17ed1384de35c469a3a68`, `cadre_mushaf.webp` `/_blob/ec8998d55ba82c1e8a17e3020fe05a90`, `fleuron_mushaf.webp` `/_blob/3ae90cb599580509591b28dd697b404d`, `cartouche_sourate.webp` `/_blob/7f75fceaf7f90a7e87bf4927d1819d63`.
 - Derniers changements :
   - v298 à v300 : boutons du lecteur et filtres des sourates habillés (`orne_*.webp`, couleurs du cadre sourates).
@@ -83,6 +83,7 @@ PWA française de révision des règles de tadjwîd du CIFOD, niveaux 4A, 4B et 
   - v354 : bouton « Mettre à jour » sans effet sur iPhone (le toucher passait à l'onglet Partager dessous) : le bandeau `#update-banner` est déplacé dans `#shell` (il était hors de la colonne qui défile depuis v340). Après « Mettre à jour », rechargement forcé au bout de 4 s si `controllerchange` n'arrive pas. Pas de bandeau dans l'artefact (pas de service worker).
   - v355 : mise à jour automatique, sans bandeau ni bouton (accord de l'utilisateur). `sw.js` : `skipWaiting()` à la fin de l'installation. `index.html` : bandeau `#update-banner` supprimé ; au `controllerchange` (seulement si la page avait déjà un service worker), rechargement quand l'appli passe en arrière-plan (`visibilitychange` hidden), pour ne pas couper une lecture ou un exercice ; un worker en attente reçoit `SKIP_WAITING`. FAQ : « La nouvelle version s’applique la prochaine fois que tu reviens dans l’application. » Les téléphones encore en v354 ou avant gardent l'ancien bandeau jusqu'à la prochaine ouverture.
   - v356 : `sw.js`, le PRECACHE est téléchargé avec `cache: 'reload'` (jamais la copie HTTP du navigateur). Sans ça, le nouveau service worker pouvait remettre l'ancien `index.html` en cache : l'ancien bandeau revenait à chaque ouverture (reproduit en simulation v353 → v354 → v355, corrigé en v356). Pas de changement dans l'artefact.
+  - v357 : v356 ne suffisait pas sur l'iPhone de l'utilisateur. `sw.js` : (1) installation tolérante, seuls `./`, `index.html`, le manifeste et `petite-vue` sont obligatoires, le reste du PRECACHE en `Promise.allSettled` (un fichier en échec ne bloque plus la mise à jour) ; (2) à l'activation, si un ancien cache < v355 existait, le service worker recharge lui-même les pages ouvertes (`clients.matchAll` + `client.navigate`), sans toucher à leur code. Simulation v353 → v354 en attente → v357, page ouverte sans rien toucher : rechargée, bandeau disparu, 306 fichiers en cache.
 - Bouton Retour dans une sourate : masqué si on vient de la liste, gardé sinon (décision de l'utilisateur).
 
 ## Règles de travail
