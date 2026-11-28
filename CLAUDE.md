@@ -29,7 +29,7 @@ PWA française de révision des règles de tadjwîd du CIFOD, niveaux 4A, 4B et 
 - Carte « Application » : Installer, Fonctionnalités, Questions fréquentes, À propos, Partager, Confidentialité, Sources.
 
 ## Version courante
-- En ligne (GitHub et Netlify) : **v356** (commit `c0f519d`, déploiement `ready`). Local, non poussé : **v357** (`CACHE = 'niveau4c-v357-2026-11-28'`).
+- En ligne (GitHub et Netlify) : **v357** (commit `1146028`, déploiement `ready`, `CACHE = 'niveau4c-v357-2026-11-28'`). Confirmé par l'utilisateur le 28 novembre 2026 : iPhone et Android passés de v351 à v357, plus de bandeau bloqué.
 - Artefact : **version 517** (identique à v355 ; l'artefact n'a pas de service worker ni de téléchargement : le bouton d'agenda n'y marche pas). Assets de l'artefact : `riwayat_map.json` `/_blob/69610638cb2bd10e259bc7c9de586b24`, police `/_blob/539a5ef52c5fcacc02d32088eed388d1`, `mushaf.json` `/_blob/5e5068f56bc17ed1384de35c469a3a68`, `cadre_mushaf.webp` `/_blob/ec8998d55ba82c1e8a17e3020fe05a90`, `fleuron_mushaf.webp` `/_blob/3ae90cb599580509591b28dd697b404d`, `cartouche_sourate.webp` `/_blob/7f75fceaf7f90a7e87bf4927d1819d63`.
 - Derniers changements :
   - v298 à v300 : boutons du lecteur et filtres des sourates habillés (`orne_*.webp`, couleurs du cadre sourates).
