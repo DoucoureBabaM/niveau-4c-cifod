@@ -1267,6 +1267,7 @@ Mode mémorisation
 <div style="display: flex; flex-direction: column; gap: 8px"><span class="set-lbl">Police arabe</span>
 <div role="group" aria-label="Police arabe" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); gap: 8px"><template v-for="o in fontOpts"><button @click="o.pick" :aria-pressed="o.pressed" :style="o.style"><span dir="rtl" lang="ar" :style="`font-family: ${o.ff}; font-size: 22px; font-weight: 400; line-height: 1.7`">ٱلرَّحۡمَٰنُ</span><span>{{o.label}}</span></button></template></div>
 <span class="set-cap">Aperçu</span><div class="set-apercu" dir="rtl" lang="ar" style="text-align: center; font-family: 'ArPunct', var(--arfont, 'Hafs'), 'Hafs', 'Amiri Quran', 'Amiri', serif; font-size: calc(23px * var(--ar, 1)); line-height: 2; color: var(--ink)">إِنَّ رَبَّكَ لَبِٱلۡمِرۡصَادِ</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="set-lbl">Date hégirienne</span><p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted)">Si le mois commence un jour plus tôt ou plus tard dans ton pays, ajuste la date affichée à l’accueil.</p><div role="group" aria-label="Ajuster la date hégirienne" class="set-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px"><template v-for="o in hjOpts"><button @click="o.pick" :aria-pressed="o.pressed" :style="o.style">{{o.label}}</button></template></div><span class="set-cap">{{hjToday}}</span></div>
 </div>
 <div class="set-sec" style="display: flex; flex-direction: column">
 <h2 class="set-h">Application</h2>
@@ -3209,7 +3210,7 @@ class Component extends DCLogic {
       screen: 'home', mode: null, topic: 'signes', queue: [], idx: 0, answered: false, picked: null,
       fills: [], checked: false, score: 0, mistakes: [],
       best: { qcm: null, vf: null, trous: null, tqcm: null, tvf: null, ttrous: null }, hide: false, revealed: {},
-      prog: { q: {}, hist: [] }, weeksDone: {}, chap: 'a1', level: '4A', theme: 'auto', arScale: 1, arFont: 'hafs', sysDark: false, confirmReset: false, installed: false, appVersion: '', toast: '', importPending: null, importError: '', shareMenu: false, srQ: '', qSurah: 0, qTr: true, qTj: false, qFilter: '', qClass: false, qJuz: false, qRule: null, qz: null, qLu: {}, qAp: {}, qBm: {}, qBmEdit: '', qBmConfirm: false, qLoading: false, qError: '', qRec: 6, qPlayerOn: false, qPlayV: 1, qAudio: 'idle', qAudioMsg: '', qRepeat: false, qRecVer: 0, qRecording: 0, qRecSec: 0, qMePlaying: 0, qMeOn: false, qRecTotal: 0, qRecConfirm: false
+      prog: { q: {}, hist: [] }, weeksDone: {}, chap: 'a1', level: '4A', theme: 'auto', hjOff: 0, arScale: 1, arFont: 'hafs', sysDark: false, confirmReset: false, installed: false, appVersion: '', toast: '', importPending: null, importError: '', shareMenu: false, srQ: '', qSurah: 0, qTr: true, qTj: false, qFilter: '', qClass: false, qJuz: false, qRule: null, qz: null, qLu: {}, qAp: {}, qBm: {}, qBmEdit: '', qBmConfirm: false, qLoading: false, qError: '', qRec: 6, qPlayerOn: false, qPlayV: 1, qAudio: 'idle', qAudioMsg: '', qRepeat: false, qRecVer: 0, qRecording: 0, qRecSec: 0, qMePlaying: 0, qMeOn: false, qRecTotal: 0, qRecConfirm: false
     }, this.state || {});
   }
 
@@ -3230,6 +3231,10 @@ class Component extends DCLogic {
     try {
       const rd = window.localStorage.getItem('waqf-affichage');
       if (rd) { const d = JSON.parse(rd); this.setState({ theme: d.theme || 'auto', arScale: d.arScale || 1, arFont: d.fv === 2 ? ((d.arFont === 'jom' ? 'naskh' : d.arFont) || 'hafs') : 'hafs' }); }
+    } catch (e) {}
+    try {
+      const rh = window.localStorage.getItem('waqf-hijri');
+      if (rh) { const h = JSON.parse(rh); if (h && [-1, 0, 1].indexOf(h.off) >= 0) this.setState({ hjOff: h.off }); }
     } catch (e) {}
     try {
       const rb = window.localStorage.getItem('waqf-signets');
@@ -4730,6 +4735,12 @@ class Component extends DCLogic {
     this.saveDisp(this.S().theme, v, this.S().arFont);
   }
 
+  // Date hégirienne : décalage d’un jour (−1, 0, +1) selon le début du mois dans le pays de l’utilisateur
+  setHj(v) {
+    this.setState({ hjOff: v });
+    try { window.localStorage.setItem('waqf-hijri', JSON.stringify({ off: v })); } catch (e) {}
+  }
+
   setFont(k) {
     this.setState({ arFont: k });
     this.saveDisp(this.S().theme, this.S().arScale, k);
@@ -5464,7 +5475,7 @@ class Component extends DCLogic {
     try {
       const hf = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'numeric', year: 'numeric' });
       if (/islamic/.test(hf.resolvedOptions().calendar)) {
-        const hp = {}; hf.formatToParts(hmNow).forEach((x) => { hp[x.type] = x.value; });
+        const hp = {}; hf.formatToParts(new Date(hmNow.getTime() + (s.hjOff || 0) * 86400000)).forEach((x) => { hp[x.type] = x.value; });
         const hd = parseInt(hp.day, 10), hm = parseInt(hp.month, 10), hy = parseInt(hp.year, 10);
         const MFR = ['Mouharram', 'Safar', 'Rabî’ Al-Awwal', 'Rabî’ Ath-Thânî', 'Djoumâdâ Al-Oûlâ', 'Djoumâdâ Al-Âkhirah', 'Radjab', 'Cha’bân', 'Ramadân', 'Chawwâl', 'Dzoul-Qa’dah', 'Dzoul-Hidjdjah'];
         const MAR = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
@@ -5491,6 +5502,8 @@ class Component extends DCLogic {
     const themeOpts = [['auto', 'Auto'], ['clair', 'Clair'], ['papier', 'Papier'], ['sombre', 'Sombre']].map(([k, l]) => ({ label: l, pressed: s.theme === k ? 'true' : 'false', style: optStyle(s.theme === k), pick: () => this.setTheme(k) }));
     const fontOpts = [['hafs', 'Uthmanic (Mushaf de Médine)', "'Hafs', serif"], ['amiri', 'Amiri Quran', "'Amiri Quran', serif"], ['sch', 'Scheherazade', "'Scheherazade New', serif"], ['noto', 'Noto Naskh', "'Noto Naskh Arabic', serif"], ['harm', 'Harmattan', "'Harmattan', serif"], ['lat', 'Lateef', "'Lateef', serif"], ['sans', 'Arabe moderne', "'Noto Sans Arabic', sans-serif"], ['naskh', 'Naskh classique (Amiri)', "'Amiri', serif"]]
       .map(([k, l, ff]) => ({ label: l, ff, pressed: (s.arFont || 'hafs') === k ? 'true' : 'false', style: optStyle((s.arFont || 'hafs') === k) + ' flex-direction: column; justify-content: center; gap: 0; min-height: 72px; padding: 6px 14px;', pick: () => this.setFont(k) }));
+    const hjOpts = [[-1, '−1 jour'], [0, 'Normale'], [1, '+1 jour']].map(([v, l]) => ({ label: l, pressed: (s.hjOff || 0) === v ? 'true' : 'false', style: optStyle((s.hjOff || 0) === v), pick: () => this.setHj(v) }));
+    const hjToday = hmHasH ? 'Aujourd’hui : ' + hmDateH : 'Ce navigateur ne connaît pas le calendrier hégirien.';
     const arOpts = [[1, 'Normale'], [1.18, 'Grande'], [1.36, 'Très grande']].map(([v, l]) => ({ label: l, pressed: s.arScale === v ? 'true' : 'false', style: optStyle(s.arScale === v), pick: () => this.setAr(v) }));
     const raSections = D.RA.sections.map((sec) => {
       const secHid = false; // les titres des parties restent visibles en mode mémorisation
@@ -5944,7 +5957,7 @@ class Component extends DCLogic {
       startCTrous: () => this.start('trous', CTP), reviewComp: () => this.start('review', CTP),
       metaC: { trous: metaFor('trous', CTP), qcm: metaFor('qcm', CTP), ordre: metaFor('ordre', CTP), mix: metaFor('mix', CTP), fiches: (CTP === 'comp4a' ? D.COMP4A.length : (CTP === 'comp4b' ? D.COMP4B.length : D.COMP.length)) + ' invocations · arabe et traduction' },
       startCMix: () => this.start('mix', CTP),
-      homeToc, homeLegend, homeComp, homeCompSub, homeLevels, hmDateG, hmDateH, hmDateAr, hmHasH, homeIntro, homeProgLabel, homeProgrammeSub,
+      homeToc, homeLegend, homeComp, homeCompSub, homeLevels, hmDateG, hmDateH, hmDateAr, hmHasH, hjOpts, hjToday, homeIntro, homeProgLabel, homeProgrammeSub,
       progWeeks, progProgramme, lvl, isProgramme: screen === 'programme', goProgramme: () => this.go('programme'),
       isHome: screen === 'home', isLearn: screen === 'learn', isLearnTypes: screen === 'learnTypes', isLearnRa: screen === 'learnRa', isInstall: screen === 'install', isInstalled: !!s.installed, showVersion: screen === 'home' && !!s.appVersion, appVersion: s.appVersion, isAbout: screen === 'about', isFaq: screen === 'faq', isPrivacy: screen === 'privacy', isSources: screen === 'sources', isFeatures: screen === 'features',
       goBack: () => this.goBack(),
