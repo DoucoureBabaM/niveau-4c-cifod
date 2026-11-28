@@ -4357,7 +4357,7 @@ class Component extends DCLogic {
       if (!pts.has(e.pointerId)) return;
       pts.delete(e.pointerId);
       if (pts.size === 0 && st) {
-        if (!st.multi && st.moved < 8 && e.type === 'pointerup') { const id = st.tgt && st.tgt.getAttribute && st.tgt.getAttribute('data-i'); if (id && this.riwayatData().countries[id]) this.rwPick(id); }
+        if (!st.multi && st.moved < 8 && e.type === 'pointerup') { const id = st.tgt && st.tgt.getAttribute && st.tgt.getAttribute('data-i'); const c = id && this.riwayatData().countries[id]; const f = this.S().rwF || 'all'; if (c && (f === 'all' || c[1] === f)) this.rwPick(id); }
         st = null;
       }
     };
@@ -4398,7 +4398,8 @@ class Component extends DCLogic {
 
   rwPick(id) { this.setState({ rwSel: id }); setTimeout(() => this.rwPaint(), 0); }
 
-  rwFilter(f) { this.setState({ rwF: f }); setTimeout(() => this.rwPaint(), 0); }
+  // Changer de lecture efface la fiche du pays choisi s'il n'a pas cette lecture comme lecture principale
+  rwFilter(f) { const s = this.S(); const c = s.rwSel && this.riwayatData().countries[s.rwSel]; const keep = c && (f === 'all' || c[1] === f); this.setState(keep ? { rwF: f } : { rwF: f, rwSel: '' }); setTimeout(() => this.rwPaint(), 0); }
 
   // Depuis la liste des pays : sélectionne le pays, zoome dessus et ramène la carte à l'écran
   rwFocus(id) {

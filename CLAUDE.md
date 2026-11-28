@@ -29,8 +29,8 @@ PWA française de révision des règles de tadjwîd du CIFOD, niveaux 4A, 4B et 
 - Carte « Application » : Installer, Fonctionnalités, Questions fréquentes, À propos, Partager, Confidentialité, Sources.
 
 ## Version courante
-- En ligne (GitHub et Netlify) : **v345** (`CACHE = 'niveau4c-v345-2026-11-28'`). Local : rien en attente.
-- Artefact : **version 506** (identique à v345). Assets de l'artefact : `riwayat_map.json` `/_blob/69610638cb2bd10e259bc7c9de586b24`, police `/_blob/539a5ef52c5fcacc02d32088eed388d1`, `mushaf.json` `/_blob/5e5068f56bc17ed1384de35c469a3a68`, `cadre_mushaf.webp` `/_blob/ec8998d55ba82c1e8a17e3020fe05a90`, `fleuron_mushaf.webp` `/_blob/3ae90cb599580509591b28dd697b404d`, `cartouche_sourate.webp` `/_blob/7f75fceaf7f90a7e87bf4927d1819d63`.
+- En ligne (GitHub et Netlify) : **v345** (`CACHE = 'niveau4c-v345-2026-11-28'`). Local, non poussé : **v346** (`CACHE = 'niveau4c-v346-2026-11-28'`).
+- Artefact : **version 507** (identique à v346). Assets de l'artefact : `riwayat_map.json` `/_blob/69610638cb2bd10e259bc7c9de586b24`, police `/_blob/539a5ef52c5fcacc02d32088eed388d1`, `mushaf.json` `/_blob/5e5068f56bc17ed1384de35c469a3a68`, `cadre_mushaf.webp` `/_blob/ec8998d55ba82c1e8a17e3020fe05a90`, `fleuron_mushaf.webp` `/_blob/3ae90cb599580509591b28dd697b404d`, `cartouche_sourate.webp` `/_blob/7f75fceaf7f90a7e87bf4927d1819d63`.
 - Derniers changements :
   - v298 à v300 : boutons du lecteur et filtres des sourates habillés (`orne_*.webp`, couleurs du cadre sourates).
   - v301 : cadres pour Retour, Quitter (médaillon sous 480 px), Mode mémorisation et boutons d'action des exercices (classe `cadre-pill act`). Choix de réponse et lignes de cartes de l'accueil non habillés.
@@ -72,6 +72,7 @@ PWA française de révision des règles de tadjwîd du CIFOD, niveaux 4A, 4B et 
   - v343 : fiche complète d'Abou ’Amr Al-Basriy (`abouamr`, plus de `stub`, 68 – 154 H / 688 – 770, 4 sources) ; nœud cliquable. Accueil : « …, Qâloûn, Abou ’Amr, Ad-Doûriy et Ach-Châtibiy ». Le mécanisme `stub` reste dans le code pour un futur maître sans fiche.
   - v344 : écran `riwayat` « Les lectures dans le monde » (composant React de l'utilisateur réécrit sans bibliothèque, hors connexion). Données `riwayatData()` (meta des 4 lectures + 52 pays `[nom, lecture, autres, remarque]`, textes harmonisés). Carte : `assets/riwayat_map.json` (113 Ko, chemins SVG pré-calculés avec d3-geo `geoNaturalEarth1().scale(230).center([32,18])`, 960×500, world-atlas 110m ; Somaliland rattaché à la Somalie ; générateur `scratchpad/rwgen/gen.mjs`), ajouté au PRECACHE. Dessin impératif `rwBuild` dans `#rw-map` (pas de template SVG), couleurs par classes CSS (`--rw-*`, clair et sombre), `rwPaint` (filtre `rwF`, sélection `rwSel`), zoom et déplacement maison (`rwWire` : pointeurs, pincement, molette ; `rwApply` borne k 1 à 8 ; boutons `rwZin`/`rwZout`/`rwZreset`), vue de départ agrandie (×1,6 sous 600 px). Filtres en pastilles `.rw-chip` (`aria-pressed`), panneau du pays (`.rw-info`, lien vers la fiche de l'imam `rwImam`), légende avec parts estimées, liste des pays par lecture (`rwFocus` zoome sur le pays). Accès : ligne d'accueil `goRiwayat` et bouton dans la page des imams. Sources : Natural Earth + world-atlas.
   - v345 : carte, Niger et Nigeria passés en Warch (accord de l'utilisateur), d'après la Fondation Mohammed VI des Oulémas Africains (« African Quran Reciters Guide ») et un article de l'IIUM sur Warch au Nigeria. Nigeria : Ad-Doûriy (nord-est) et Hafs en secondaires. Qâloûn : 2 pays (Tunisie, Libye). Ces 2 sources sont citées sous la légende de la carte et dans Sources (pas de Wikipédia, demande de l'utilisateur). Pour toute donnée de la carte, préférer des sources institutionnelles ou universitaires à Wikipédia (demande de l'utilisateur).
+  - v346 : carte, changer de filtre efface la fiche du pays (`rwSel`) s'il n'a pas cette lecture comme lecture principale ; un pays grisé par le filtre ne se sélectionne plus au toucher.
 - Bouton Retour dans une sourate : masqué si on vient de la liste, gardé sinon (décision de l'utilisateur).
 
 ## Règles de travail
@@ -97,5 +98,5 @@ PWA française de révision des règles de tadjwîd du CIFOD, niveaux 4A, 4B et 
 - « Saint Qur'âne » et « Qour'ane » inchangés.
 - `og-image.jpg` : vérifier qu'il ne contient pas l'ancien nom.
 - Bouton « Tout supprimer » (écoute hors ligne) : pas de confirmation, à ajouter seulement si demandé.
-- Barre du bas bloquée au milieu sur iPhone : correctif v338 retiré en v339 (barre disparue) ; v340 (barre en sticky dans `#shell`) à confirmer sur iPhone.
+- Barre du bas sur iPhone : v340 (sticky dans `#shell`) semble bonne sur la capture de l'utilisateur (17 h 35, barre en bas) ; confirmation explicite à obtenir.
 - Tests sur téléphone réel : écoute EveryAyah sur iPhone, icônes PWA après réinstallation, téléchargement réel des packs audio.
