@@ -23,13 +23,13 @@ PWA française de révision des règles de tadjwîd du CIFOD, niveaux 4A, 4B et 
 - Cadres : `assets/cartouche_sourate.webp` (en-tête du lecteur et noms de sourate du Mushaf ; `cadre_sourate.webp` n'est plus utilisé depuis v330) et `assets/cadre_chapitre.webp` (6 en-têtes de chapitre), titre arabe superposé.
 - Boutons : `btn-a` (secondaires, bordure dorée) et `btn-b` (principaux). Barre de recherche des sourates : `field-a`. Barre de l'onglet Rechercher : `field-a` avec bordure dorée seule (`:focus` sans outline bleu).
 - Bouton Quitter : croix seule sous 480 px (`.quit-btn`, `aria-label="Quitter"`).
-- Icônes : `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` (fond ardoise), référencées avec `?v=284`.
+- Icônes : `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` : médaillon « Psalmodie du Coran » sur fond clair `#F5F6F1` (depuis v360), référencées avec `?v=360`.
 - Le mode mémorisation du lecteur a été retiré (jugé trop lourd). Ne pas le reproposer.
 - Android : `display: standalone` gardé (pas de plein écran) ; les 3 boutons système d'Android restent visibles (décision de l'utilisateur).
 - Carte « Application » : Installer, Fonctionnalités, Questions fréquentes, À propos, Partager, Confidentialité, Sources.
 
 ## Version courante
-- En ligne (GitHub et Netlify) : **v357** (commit `1146028`, déploiement `ready`). Confirmé par l'utilisateur le 28 novembre 2026 : iPhone et Android passés de v351 à v357, plus de bandeau bloqué. En ligne aussi (GitHub) : **v358** (commit `36bd074`). Local, non poussé : **v359** (`CACHE = 'niveau4c-v359-2026-11-28'`).
+- En ligne (GitHub et Netlify) : **v357** (commit `1146028`, déploiement `ready`). Confirmé par l'utilisateur le 28 novembre 2026 : iPhone et Android passés de v351 à v357, plus de bandeau bloqué. Puis **v358** (`36bd074`) et **v359** (`7c11b37`, déploiement `ready`). Local, non poussé : **v360** (`CACHE = 'niveau4c-v360-2026-11-28'`).
 - Artefact : **version 519** (identique à v359 ; image d'ouverture `/_blob/ddd768069302aea83479aa33a4fb988d` ; l'artefact n'a pas de service worker ni de téléchargement : le bouton d'agenda n'y marche pas). Assets de l'artefact : `riwayat_map.json` `/_blob/69610638cb2bd10e259bc7c9de586b24`, police `/_blob/539a5ef52c5fcacc02d32088eed388d1`, `mushaf.json` `/_blob/5e5068f56bc17ed1384de35c469a3a68`, `cadre_mushaf.webp` `/_blob/ec8998d55ba82c1e8a17e3020fe05a90`, `fleuron_mushaf.webp` `/_blob/3ae90cb599580509591b28dd697b404d`, `cartouche_sourate.webp` `/_blob/7f75fceaf7f90a7e87bf4927d1819d63`.
 - Derniers changements :
   - v298 à v300 : boutons du lecteur et filtres des sourates habillés (`orne_*.webp`, couleurs du cadre sourates).
@@ -86,6 +86,7 @@ PWA française de révision des règles de tadjwîd du CIFOD, niveaux 4A, 4B et 
   - v357 : v356 ne suffisait pas sur l'iPhone de l'utilisateur. `sw.js` : (1) installation tolérante, seuls `./`, `index.html`, le manifeste et `petite-vue` sont obligatoires, le reste du PRECACHE en `Promise.allSettled` (un fichier en échec ne bloque plus la mise à jour) ; (2) à l'activation, si un ancien cache < v355 existait, le service worker recharge lui-même les pages ouvertes (`clients.matchAll` + `client.navigate`), sans toucher à leur code. Simulation v353 → v354 en attente → v357, page ouverte sans rien toucher : rechargée, bandeau disparu, 306 fichiers en cache.
   - v358 : écran d'ouverture, médaillon « Psalmodie du Coran » (image de l'utilisateur, détourée sur fond transparent, 577×600) au-dessus de la Basmala : `assets/logo_ouverture.webp` (123 Ko, ajouté au PRECACHE), `.splash img` `width:min(64vw,300px,42vh)`, halo doré, apparition `spLogo` (0,9 s). Basmala réduite (`min(36px,7.5vw)`). L'écran reste 2 s au lieu de 1,6 s (`spArm`, `spShow`).
   - v359 : écran d'ouverture sur fond clair, comme le thème clair de l'appli (essai demandé par l'utilisateur, à confirmer) : `.splash` `background:#F5F6F1`, Basmala et filet en or foncé `#A27C25`, ombre du médaillon `rgba(23,35,31,.18)`. Ancien réglage (v358) : fond `#0E1424`, or `#D8B460`, halo `rgba(216,180,96,.28)`.
+  - v360 : icônes de l'appli remplacées par le médaillon de l'écran d'ouverture (détouré depuis l'image d'origine 2048 px) sur fond clair `#F5F6F1` : `icon-192` et `icon-512` (médaillon à 88 %), `icon-maskable-512` (76 %, zone sûre), `apple-touch-icon` 180 px (86 %). `?v=284` devient `?v=360` (index.html, manifeste). Anciennes icônes : `/home/claude/MainBackup360_icons/`. Sur iPhone, la nouvelle icône n'apparaît qu'après suppression et réajout sur l'écran d'accueil (exporter les données d'abord). Pas d'icône dans l'artefact.
 - Bouton Retour dans une sourate : masqué si on vient de la liste, gardé sinon (décision de l'utilisateur).
 
 ## Règles de travail
