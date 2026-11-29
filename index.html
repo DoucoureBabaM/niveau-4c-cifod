@@ -252,7 +252,7 @@ nav button:active .tab-ic{transform:scale(.9)}
 <header class="girih" style="border-bottom: 1px solid var(--line)">
 <div class="app-bar" style="max-width: 760px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <div style="display: flex; align-items: center; gap: 12px; min-width: 0">
-<button @click="goHome" aria-label="Retour à l’accueil" style="display: flex; align-items: center; background: none; border: 0; padding: 4px; min-height: 48px; border-radius: 12px; flex-shrink: 0">
+<button @click="goHome" aria-label="Retour à l’accueil" style="display: flex; align-items: center; background: none; border: 0; padding: 4px 0; min-height: 48px; border-radius: 12px; flex-shrink: 0">
 <img src="assets/logo_psalmodie.webp" alt="" style="width: clamp(105px, calc(26vw + 9px), 133px); height: clamp(105px, calc(26vw + 9px), 133px); display: block; flex-shrink: 0; object-fit: contain">
 </button>
 <figure style="margin: 0; min-width: 0; max-width: 540px">
@@ -294,7 +294,7 @@ Retour
 
 <div style="display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; align-items: center; gap: 20px">
-<img src="assets/cifod_cercle.webp" alt="Banderole du CIFOD : Apprendre à lire le Qur’ân en 3 mois" style="width: clamp(96px, 26vw, 124px); height: clamp(96px, 26vw, 124px); border-radius: 999px; display: block; flex-shrink: 0; object-fit: cover; box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--gold)">
+<img src="assets/cifod_cercle.webp" alt="Banderole du CIFOD : Apprendre à lire le Qur’ân en 3 mois" style="width: clamp(96px, 26vw, 124px); height: clamp(96px, 26vw, 124px); border-radius: 999px; display: block; flex-shrink: 0; margin-left: 4.5px; object-fit: cover; box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--gold)">
 <h1 style="margin: 0; font-size: 42px; line-height: 1.05">{{lvl.title}}</h1>
 </div>
 <p style="margin: 0; font-size: 17.5px; line-height: 1.55; color: var(--ink2); text-wrap: pretty">{{homeIntro}}</p>
