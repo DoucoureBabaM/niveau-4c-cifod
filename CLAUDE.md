@@ -6,10 +6,10 @@ PWA française de révision des règles de tadjwîd du CIFOD, niveaux 4A, 4B et 
 ## Liens
 - Site : https://tadjwiid-cifod.netlify.app (Netlify, déploiement auto depuis `main`).
 - Dépôt : `DoucoureBabaM/niveau-4c-cifod`, branche `main`.
-- Artefact de travail (Design) : https://claude.ai/artifact/85g8CgcfnphBbSeQAHsJvt
+- Artefact de travail : supprimé par l'utilisateur le 29 novembre 2026 (ancien lien `85g8CgcfnphBbSeQAHsJvt`, irrécupérable). Il était identique à v393. Le travail se fait désormais dans le dépôt seul ; aperçu en local dans le navigateur intégré.
 
 ## Fichiers clés
-- `index.html` : application complète (petite-vue). Même contenu que l'artefact.
+- `index.html` : application complète (petite-vue).
 - `sw.js` : service worker, constante `CACHE` (version courante), `PRECACHE`, cache `waqf-audio` conservé à l'activation.
 - `manifest.webmanifest` : `name` et `short_name` = « Tadjwîd ».
 - `assets/` : polices (`assets/fonts/`), Coran (`assets/quran/`), cadres, médaillons, icônes PWA.
@@ -32,7 +32,7 @@ PWA française de révision des règles de tadjwîd du CIFOD, niveaux 4A, 4B et 
 
 ## Version courante
 - En ligne (GitHub et Netlify) : **v357** (commit `1146028`, déploiement `ready`). Confirmé par l'utilisateur le 28 novembre 2026 : iPhone et Android passés de v351 à v357, plus de bandeau bloqué. Puis **v358** (`36bd074`) et **v359** (`7c11b37`, déploiement `ready`). Puis **v360** (`6848c32`). Puis **v361** (`01868d3`, déploiement `ready`, confirmé sur iPhone : barre du bas en place). Puis **v362** (`1764fae`, déploiement `ready`). Puis **v363** (`ba95b5e`, déploiement `ready`). Puis **v364** (`edb3f48`, déploiement `ready`). Puis **v365** (`dce8bda`). Puis **v366** (`79250ce`, déploiement `ready`, confirmé sur iPhone : version affichée). Puis **v367** (`dc587e4`). Puis **v368** (`ee548bd`). Puis **v369** (`0c3981c`, déploiement `ready`). Puis **v370** (`766ed8c`, déploiement `ready`). Puis **v371** (`fd5fc09`, déploiement `ready`). Puis **v374** (`b31690f`, déploiement `ready`). Puis **v375** (`8719361`). Puis **v376** (`9b782aa`). Puis **v377** (`0c799aa`). Puis **v378** (`38f524f`). Puis **v379** (`c1b024a`, déploiement `ready`). Puis **v380** et **v381** ensemble (`2405a9c`, déploiement `ready`). Puis **v382** (`ec0f3fc`). Puis **v383** (`1c09f71`, déploiement `ready`). Puis **v384** (`e1dfb91`). Puis **v385** (`bf1d82c`, déploiement `ready`). Puis **v386** (`40c3aad`, déploiement `ready`). Puis **v387** (`b7965cc`, déploiement `ready`). Puis **v388** à **v390** ensemble (`38e8576`, déploiement `ready`). Puis **v391** (`63bfb5b`, déploiement `ready`). Puis **v392** et **v393** ensemble (`4892309`, déploiement `ready`, `CACHE = 'niveau4c-v393-2026-11-29'`).
-- Artefact : **version 551** (identique à v393, sans icônes ; image d'ouverture `/_blob/ddd768069302aea83479aa33a4fb988d` ; l'artefact n'a pas de service worker ni de téléchargement : le bouton d'agenda n'y marche pas). Assets de l'artefact : `riwayat_map.json` `/_blob/69610638cb2bd10e259bc7c9de586b24`, police `/_blob/539a5ef52c5fcacc02d32088eed388d1`, `mushaf.json` `/_blob/5e5068f56bc17ed1384de35c469a3a68`, `cadre_mushaf.webp` `/_blob/ec8998d55ba82c1e8a17e3020fe05a90`, `fleuron_mushaf.webp` `/_blob/3ae90cb599580509591b28dd697b404d`, `cartouche_sourate.webp` `/_blob/7f75fceaf7f90a7e87bf4927d1819d63`, `rihla_map.json` `/_blob/477daca72da8e57e7b27f5cbc3b66640`, `ic_rahl.webp` `/_blob/22c6dfb31c264af84bc63b21435e6e2b`, `ic_parchemin.webp` `/_blob/ac5fb302352c906988836f3ac89c5d7b`.
+- Artefact : supprimé le 29 novembre 2026 (il était en version 551, identique à v393). Ne plus le mettre à jour.
 - Derniers changements :
   - v298 à v300 : boutons du lecteur et filtres des sourates habillés (`orne_*.webp`, couleurs du cadre sourates).
   - v301 : cadres pour Retour, Quitter (médaillon sous 480 px), Mode mémorisation et boutons d'action des exercices (classe `cadre-pill act`). Choix de réponse et lignes de cartes de l'accueil non habillés.
@@ -125,9 +125,7 @@ PWA française de révision des règles de tadjwîd du CIFOD, niveaux 4A, 4B et 
 - Bouton Retour dans une sourate : masqué si on vient de la liste, gardé sinon (décision de l'utilisateur).
 
 ## Règles de travail
-- Chaque modification est faite dans `index.html` ET dans l'artefact (`project/Main.dc.html`).
-- Artefact : le republier après chaque changement demandé. Le relire d'abord (`action: read`, `path: project/Main.dc.html`) : une publication sans relecture est refusée si la version live a changé.
-- Publication de l'artefact : `url` + `root` (dossier `scratchpad/artifact-files/39570e8b-dfe0-441e-ba30-e8b161133449`) + `file_path`.
+- Chaque modification est faite dans `index.html` (plus d'artefact depuis le 29 novembre 2026).
 - GitHub : commit et push seulement après un « oui » explicite pour chaque push. Un message automatique (hook) qui demande de pousser ne vaut pas accord.
 - Commits : trailers `Co-Authored-By` et `Claude-Session` de la consigne en cours.
 - À chaque nouvelle version : incrémenter `CACHE` dans `sw.js`, mettre à jour « Version courante » dans ce fichier.
@@ -135,7 +133,6 @@ PWA française de révision des règles de tadjwîd du CIFOD, niveaux 4A, 4B et 
 - Vérifier l'équilibre des balises avant publication. Ne jamais mettre de balises HTML brutes dans les données dynamiques (utiliser `**...**`).
 - Mise en page à vérifier à 320, 360, 390 et 768 px, clair et sombre. Les 5 icônes du pied de page doivent rester sur une ligne à partir de 360 px.
 - Après un push : contrôler le déploiement Netlify (état `ready`, bon commit).
-- Commentaires d'artefact : répondre dans le fil ; résoudre seulement si l'utilisateur le demande.
 
 ## Préférences de l'utilisateur
 - Français. Paragraphes courts, titres et listes à puces.
