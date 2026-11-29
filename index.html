@@ -5353,7 +5353,7 @@ class Component extends DCLogic {
 
   exStop() {
     clearInterval(this._exT); this._exT = null;
-    if (this._exA) { try { this._exA.pause(); } catch (e) {} }
+    if (this._exA) { try { this._exA.pause(); this._exA.muted = false; } catch (e) {} }
     if (this.S().exAu) this.setState({ exAu: '', exAuSt: '' });
   }
 
@@ -5384,13 +5384,15 @@ class Component extends DCLogic {
         list.push({ url: info.pv ? t.url : info.url, st: Math.max(t.from, st - 120), en });
       }
       if (!list.length) { this.exStop(); this.flash('Ce passage n’a pas de minutage chez ce récitateur.'); return; }
-      let i = 0;
+      // Sur iPhone, le saut au bon moment est parfois ignoré (lecture depuis le début de la sourate) : on le refait tant que la position n’est pas la bonne.
+      let i = 0, tgt = null, tries = 0;
       const go = () => {
         const it = list[i];
         const same = a.getAttribute('src') === it.url; if (!same) a.src = it.url;
         const r0 = this.S().qSpd || 1; try { a.defaultPlaybackRate = r0; a.playbackRate = r0; a.preservesPitch = true; } catch (e) {}
         const seek = () => { try { a.currentTime = it.st / 1000; } catch (e) {} };
-        if (same && i && Math.abs(a.currentTime * 1000 - it.st) < 600) { /* verset suivant dans le même fichier : on continue */ } else if (a.readyState >= 1) seek(); else a.addEventListener('loadedmetadata', seek, { once: true });
+        tgt = it.st; tries = 0; a.muted = true;
+        if (same && i && Math.abs(a.currentTime * 1000 - it.st) < 600) { tgt = null; a.muted = false; /* verset suivant dans le même fichier : on continue */ } else if (a.readyState >= 1) seek(); else a.addEventListener('loadedmetadata', seek, { once: true });
         const p = a.play();
         if (p && p.catch) p.catch((err) => { if (err && err.name === 'AbortError') return; this.exStop(); this.flash(err && err.name === 'NotAllowedError' ? 'Touche encore ▶ pour écouter.' : 'L’écoute a échoué. Vérifie ta connexion internet.'); });
       };
@@ -5398,6 +5400,10 @@ class Component extends DCLogic {
       this._exT = setInterval(() => {
         if (this.S().exAu !== key) { clearInterval(this._exT); return; }
         const ms = a.currentTime * 1000, it = list[i];
+        if (tgt != null) {
+          if (Math.abs(ms - tgt) > 1500) { if (a.readyState >= 1 && tries < 40) { tries++; try { a.currentTime = tgt / 1000; } catch (e) {} } return; }
+          tgt = null; a.muted = false;
+        }
         if (!a.paused && this.S().exAuSt === 'loading' && ms >= it.st - 200) this.setState({ exAuSt: 'playing' });
         if (ms >= it.en || a.ended) { i++; if (i < list.length) go(); else this.exStop(); }
       }, 50);
