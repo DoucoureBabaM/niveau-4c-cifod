@@ -1482,7 +1482,7 @@ Mode mémorisation
 <p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">Cette application est à l’image d’un cahier personnel que tu gardes dans ton sac&nbsp;: tes résultats, tes progrès et tes réglages ne sont enregistrés que sur ton appareil.</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">Aucune de ces données n’est envoyée sur un serveur. Il n’y a ni compte, ni inscription, ni suivi de ton utilisation.</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">L’application est totalement gratuite et sans aucune publicité. Tes données ne sont ni vendues, ni partagées, ni exploitées&nbsp;: il n’y a aucune monétisation.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">De plus, elle fonctionne hors ligne (sans connexion internet), sauf l’écoute des récitateurs du Qur’ân&nbsp;: l’audio est alors lu depuis Quran.com ou EveryAyah, sans qu’aucune donnée personnelle ne leur soit envoyée. L’audio des sourates lues en classe peut aussi être téléchargé et gardé sur ton appareil.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">De plus, elle fonctionne hors ligne (sans connexion internet), sauf l’écoute des récitateurs du Qur’ân&nbsp;: l’audio est alors lu depuis EveryAyah, sans qu’aucune donnée personnelle ne leur soit envoyée. L’audio des sourates lues en classe peut aussi être téléchargé et gardé sur ton appareil.</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">Si tu t’enregistres en récitant le Qur’ân, ta voix reste uniquement sur ton appareil (le dernier enregistrement de chaque verset). Elle n’est jamais envoyée, et tu peux l’effacer à tout moment dans Paramètres.</p>
 </div>
 <div style="display: flex; justify-content: flex-start"><button class="btn-a" @click="goHome" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Retour à l’accueil</button></div>
@@ -1525,7 +1525,7 @@ Mode mémorisation
 <p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">Carte des voyages des imams du hadith : mêmes frontières <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>, au format <a href="https://github.com/topojson/world-atlas" target="_blank" rel="noopener">world-atlas</a> (échelle 1/50 000 000), calculées à l’avance pour fonctionner hors connexion. Villes et itinéraires simplifiés d’après les biographies des imams (leurs sources sont citées dans « Les imams du hadith »).</p>
 </div>
 <div class="feat-sec" style="display: flex; flex-direction: column; gap: 12px"><h2 class="set-h">Écoute</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">Écoute et minutage mot à mot : <a href="https://quran.com/fr" target="_blank" rel="noopener">Quran.com</a> (Quran Foundation). Récitateurs : Mahmoud Khalil Al-Husary, Mohamed Siddiq Al-Minshawi, Mishary Rashid Al-Afasy, Abdul Basit Abdus-Samad, Abdur-Rahman As-Soudais et Sa’oud Ash-Shouraym. Ali Jaber, Ali Al-Houdhayfi et Abdullah Al-Matroud : audio d’<a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a>, minutage mot à mot de <a href="https://huggingface.co/datasets/quranlab/quran-audio" target="_blank" rel="noopener">QuranLab</a>, sous licence Creative Commons Attribution 4.0.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">Écoute : audio d’<a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a>, un fichier par verset. Récitateurs : Mahmoud Khalil Al-Husary, Mohamed Siddiq Al-Minshawi, Mishary Rashid Al-Afasy, Abdul Basit Abdus-Samad, Abdur-Rahman As-Soudais, Sa’oud Ash-Shouraym, Ali Jaber, Ali Al-Houdhayfi et Abdullah Al-Matroud. Minutage mot à mot : jeu de données de <a href="https://huggingface.co/datasets/quranlab/quran-audio" target="_blank" rel="noopener">QuranLab</a> (alignements du projet <a href="https://github.com/cpfair/quran-align" target="_blank" rel="noopener">quran-align</a> de Collin Fair et de QuranLab), sous licence Creative Commons Attribution 4.0.</p>
 </div>
 <div style="display: flex; justify-content: flex-start"><button class="btn-a" @click="goHome" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Retour à l’accueil</button></div>
 </section>
@@ -3716,7 +3716,7 @@ class Component extends DCLogic {
         ['Qu’est-ce qui fonctionne sans internet ?', [
           'Presque tout : les fiches des niveaux 4A, 4B et 4C, les exercices, Le Compagnon, tes statistiques et le Qur’ân (texte arabe, traduction, tafsir et couleurs du tadjwîd). Tu peux aussi t’enregistrer et réécouter ta voix.']],
         ['Qu’est-ce qui demande internet ?', [
-          'L’écoute des récitateurs (lecteur du Qur’ân et exemples des fiches), et donc le mode « Comparer » : l’audio est lu depuis Quran.com ou EveryAyah. Exception : les sourates lues en classe, si tu as téléchargé leur audio (Paramètres, section « Écoute hors connexion »). Il faut aussi internet pour installer l’application et recevoir les mises à jour.']]
+          'L’écoute des récitateurs (lecteur du Qur’ân et exemples des fiches), et donc le mode « Comparer » : l’audio est lu depuis EveryAyah. Exception : les sourates lues en classe, si tu as téléchargé leur audio (Paramètres, section « Écoute hors connexion »). Il faut aussi internet pour installer l’application et recevoir les mises à jour.']]
       ]],
       ['Mes données', [
         ['Où sont gardés mes progrès ?', [
@@ -3755,7 +3755,7 @@ class Component extends DCLogic {
         ['Comment comparer ma récitation à celle du récitateur ?', [
           'Sous un verset, touche le micro, récite le verset, puis touche « Arrêter ». Deux boutons apparaissent : « Ma voix » pour te réécouter, et « Comparer » pour entendre le récitateur puis ta voix juste après.']],
         ['Les mots qui s’allument sont-ils toujours exacts ?', [
-          'Pour la plupart des récitateurs, le minutage mot à mot vient de Quran.com. Pour Ali Jaber, Ali Al-Houdhayfi et Abdullah Al-Matroud, il a été calculé automatiquement par QuranLab : un léger décalage est possible sur certains mots.',
+          'Le minutage mot à mot a été calculé automatiquement (projet quran-align et QuranLab) : un léger décalage est possible sur certains mots.',
           'Si tu remarques un décalage important, signale-le à l’auteur (voir la dernière question).']]
       ]],
       ['Le cours', [
@@ -4100,7 +4100,12 @@ class Component extends DCLogic {
 
   // Récitateurs d’EveryAyah (un fichier audio par verset), avec le minutage mot à mot de QuranLab (CC BY 4.0).
   qEA(rec) {
-    return ({ 1001: ['ali-jaber', 'Ali_Jaber_64kbps'], 1002: ['ali-al-hudhaify', 'Hudhaify_128kbps'], 1003: ['abdullah-matroud', 'Abdullah_Matroud_128kbps'] })[rec] || null;
+    // Depuis v383, tous les récitateurs passent par EveryAyah : un petit fichier par verset, où l’iPhone se place au bon mot
+    // (dans le long fichier d’une sourate entière de Quran.com, il se trompait de plusieurs secondes).
+    return ({ 12: ['husary-muallim', 'Husary_Muallim_128kbps'], 6: ['husary', 'Husary_128kbps'], 9: ['minshawi', 'Minshawy_Murattal_128kbps'],
+      2: ['abdul-basit', 'Abdul_Basit_Murattal_64kbps'], 1: ['abdul-basit-mujawwad', 'Abdul_Basit_Mujawwad_128kbps'], 3: ['abdul-rahman-al-sudais', 'Abdurrahmaan_As-Sudais_64kbps'],
+      7: ['mishary-alafasy', 'Alafasy_128kbps'], 10: ['saud-al-shuraim', 'Saood_ash-Shuraym_128kbps'],
+      1001: ['ali-jaber', 'Ali_Jaber_64kbps'], 1002: ['ali-al-hudhaify', 'Hudhaify_128kbps'], 1003: ['abdullah-matroud', 'Abdullah_Matroud_128kbps'] })[rec] || null;
   }
 
   qAudioInfo(n, rec) {
@@ -4250,8 +4255,9 @@ class Component extends DCLogic {
 
   // ——— Écoute hors connexion : l’audio des sourates lues en classe, gardé sur l’appareil (cache « waqf-audio ») ———
   qOffSz(rec, lvl) {
-    // Taille de chaque pack en dixièmes de Mo, mesurée sur les serveurs audio (Quran.com et EveryAyah) le 25 novembre 2026.
-    const T = { 1: [374, 268, 491], 2: [311, 253, 410], 3: [207, 172, 310], 6: [135, 103, 179], 7: [180, 136, 258], 9: [209, 155, 249], 10: [119, 93, 160], 12: [314, 236, 391], 1001: [78, 58, 102], 1002: [204, 149, 275], 1003: [198, 147, 223] };
+    // Taille de chaque pack en dixièmes de Mo (EveryAyah) : mesurée le 25 novembre 2026 pour Ali Jaber, Al-Houdhayfi et Al-Matroud,
+    // estimée le 29 novembre 2026 pour les autres (durée des versets × débit, corrigée sur la mesure d’Ali Jaber).
+    const T = { 1: [393, 285, 511], 2: [108, 91, 143], 3: [71, 58, 108], 6: [252, 201, 345], 7: [179, 140, 264], 9: [219, 163, 256], 10: [122, 97, 166], 12: [238, 200, 298], 1001: [78, 58, 102], 1002: [204, 149, 275], 1003: [198, 147, 223] };
     const i = ({ '4A': 0, '4B': 1, '4C': 2 })[lvl];
     return T[rec] && i != null ? T[rec][i] / 10 : 0;
   }
@@ -4365,7 +4371,10 @@ class Component extends DCLogic {
   qOffCheck() {
     const m = this.qOffMan(); const keys = Object.keys(m);
     if (!keys.length || !('caches' in window)) { this.setState({ qOffMan: m }); return; }
-    caches.open('waqf-audio').then((c) => Promise.all(keys.map((k) => { const u = (m[k].k || [])[(m[k].k || []).length - 1]; return u ? c.match(u).then((r) => { if (!r) delete m[k]; }) : (delete m[k], null); })))
+    // Packs téléchargés avant v383 depuis Quran.com : l’audio vient maintenant d’EveryAyah, ils ne servent plus et sont retirés.
+    const old = []; keys.forEach((k) => { const ea = this.qEA(+k.split(':')[0]); const u = (m[k].k || [])[(m[k].k || []).length - 1] || ''; if (ea && u.indexOf('/' + ea[1] + '/') < 0) { old.push(...(m[k].k || [])); delete m[k]; } });
+    if (old.length) caches.open('waqf-audio').then((c) => Promise.all(old.map((u) => c.delete(u)))).catch(() => {});
+    caches.open('waqf-audio').then((c) => Promise.all(Object.keys(m).map((k) => { const u = (m[k].k || [])[(m[k].k || []).length - 1]; return u ? c.match(u).then((r) => { if (!r) delete m[k]; }) : (delete m[k], null); })))
       .then(() => this.qOffSaveMan(m)).catch(() => this.setState({ qOffMan: m }));
   }
 
