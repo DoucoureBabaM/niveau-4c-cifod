@@ -3325,12 +3325,25 @@ class Component extends DCLogic {
       if (isStandalone()) markInstalled(); else if (flag) this.setState({ installed: true });
       window.addEventListener('appinstalled', markInstalled);
     } catch (e) {}
+    // Version affichée en bas de l'accueil : lue dans le nom du cache du service worker.
+    // Au premier lancement (installation ou réinstallation), le cache n'existe pas encore :
+    // on relit quand le service worker est prêt, quand il change, et au retour dans l'appli.
     try {
       if (window.caches && window.caches.keys) {
-        window.caches.keys().then((keys) => {
-          const found = keys.map((k) => /^niveau4c-v(\d+)-(\d{4}-\d{2}-\d{2})$/.exec(k)).filter(Boolean).map((m) => ({ n: parseInt(m[1], 10), d: m[2] }));
-          if (found.length) { found.sort((a, b) => a.n - b.n); this.setState({ appVersion: found[0].d + '-' + found[0].n }); }
-        }).catch(() => {});
+        const readVer = () => {
+          window.caches.keys().then((keys) => {
+            const found = keys.map((k) => /^niveau4c-v(\d+)-(\d{4}-\d{2}-\d{2})$/.exec(k)).filter(Boolean).map((m) => ({ n: parseInt(m[1], 10), d: m[2] }));
+            if (found.length) { found.sort((a, b) => a.n - b.n); const v = found[0].d + '-' + found[0].n; if (this.S().appVersion !== v) this.setState({ appVersion: v }); }
+          }).catch(() => {});
+        };
+        readVer();
+        const sw = window.navigator.serviceWorker;
+        if (sw) {
+          if (sw.ready) sw.ready.then(() => { readVer(); setTimeout(readVer, 1500); }).catch(() => {});
+          sw.addEventListener('controllerchange', () => setTimeout(readVer, 500));
+        }
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !this.S().appVersion) readVer(); });
+        setTimeout(() => { if (!this.S().appVersion) readVer(); }, 8000);
       }
     } catch (e) {}
   }
