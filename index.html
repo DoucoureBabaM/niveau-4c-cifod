@@ -171,13 +171,13 @@ a{color:var(--accent,#0B5D4B)}a:hover{opacity:.85}
 [data-theme="dark"] img[src*="9511bf15"],[data-theme="dark"] img[src*="1bbfc1c8"],[data-theme="dark"] img[src*="72963e90"],[data-theme="dark"] img[src*="2f87fd6e"],[data-theme="dark"] img[src*="0f5b3b11"],[data-theme="dark"] img[src*="6312e7c9"],[data-theme="dark"] img[src*="1b39939e"],[data-theme="dark"] img[src*="73085426"],[data-theme="dark"] img[src*="9fc8aadc"],[data-theme="dark"] img[src*="0e5a54f4"],[data-theme="dark"] img[src*="assets/mim.svg"],[data-theme="dark"] img[src*="assets/sin.svg"],[data-theme="dark"] img[src*="assets/jim.svg"],[data-theme="dark"] img[src*="assets/la.svg"],[data-theme="dark"] img[src*="assets/qala.svg"],[data-theme="dark"] img[src*="assets/sala.svg"],[data-theme="dark"] img[src*="assets/dots.svg"],[data-theme="dark"] img[src*="assets/sajda.svg"],[data-theme="dark"] img[src*="assets/hizb.svg"],[data-theme="dark"] img[src*="assets/ayah2.svg"]{background:#F4F5F1;border-radius:8px}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* Transitions entre écrans : glissement selon le sens (suivant depuis la droite, retour depuis la gauche) */
-@keyframes scrR{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
-@keyframes scrL{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes scrR{from{opacity:0;transform:translateX(64px)}to{opacity:1;transform:none}}
+@keyframes scrL{from{opacity:0;transform:translateX(-64px)}to{opacity:1;transform:none}}
 @keyframes scrF{from{opacity:0}to{opacity:1}}
 #shell{overflow-x:hidden}
-.rise{animation:scrR .26s cubic-bezier(.2,.7,.3,1) backwards}
+.rise{animation:scrR .4s cubic-bezier(.25,.6,.3,1) backwards}
 [data-nav="back"] .rise{animation-name:scrL}
-.rise.rise-fade,[data-nav="back"] .rise.rise-fade{animation-name:scrF;animation-duration:.2s}
+.rise.rise-fade,[data-nav="back"] .rise.rise-fade{animation-name:scrF;animation-duration:.3s}
 #shell:not([data-nav]) .rise,[data-nav="none"] .rise{animation:none}
 @media (prefers-reduced-motion:reduce){.rise{animation:none!important}}
 /* Ordinateur : fiches de règles sur deux colonnes (écrans d’au moins 1100 px) */
