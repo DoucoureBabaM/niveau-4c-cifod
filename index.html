@@ -1061,7 +1061,6 @@ Mode mémorisation
 <h1 style="margin: 0; font-size: 34px; line-height: 1.12">Lexique des termes</h1>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty">Les mots du tadjwîd des niveaux 4A, 4B et 4C, avec leur sens. Touche un terme pour lire sa définition et ouvrir sa fiche.</p>
 </div>
-<button class="lift btn-a" @click="goFlLex" style="align-self: flex-start; min-height: 48px; padding: 0 18px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--gold)"><rect x="7" y="3.5" width="13" height="16" rx="2"></rect><path d="M4 7.5v11a2 2 0 0 0 2 2h9"></path><path d="M14.5 7.5l-2.5 4h3.5l-2.5 4"></path></svg>Réviser avec les cartes éclair</button>
 
 <div style="display: flex; flex-direction: column; gap: 12px">
 <div class="seg" role="group" aria-label="Niveau"><button @click="lxSetAll" :aria-pressed="lxPAll">Tous</button><button @click="lxSet4A" :aria-pressed="lxP4A">4A</button><button @click="lxSet4B" :aria-pressed="lxP4B">4B</button><button @click="lxSet4C" :aria-pressed="lxP4C">4C</button></div>
@@ -4081,7 +4080,7 @@ class Component extends DCLogic {
           'Va dans Paramètres, section « Affichage » : « Taille du texte français » agrandit les fiches, les exercices et le lecteur (Normale, Grande ou Très grande). « Taille du texte arabe » se règle à part.',
           'Sur Android, « Vibration aux réponses » fait vibrer le téléphone pendant les exercices : une vibration courte si la réponse est juste, deux si elle est fausse. Tu peux la désactiver au même endroit.']],
         ['Comment marchent les cartes éclair ?', [
-          'Depuis l’accueil, sous le Sommaire, touche « Cartes éclair » (ou « Réviser avec les cartes éclair » dans le Lexique). Choisis un niveau, puis « Commencer » : les termes du lexique arrivent un par un, dans le désordre.',
+          'Depuis l’accueil, sous le Sommaire, touche « Cartes éclair ». Choisis un niveau, puis « Commencer » : les termes du lexique arrivent un par un, dans le désordre.',
           'Lis le terme, cherche son sens, puis touche la carte pour la retourner. Réponds « Je savais » ou « À revoir ». À la fin, tu peux revoir seulement les cartes à revoir. Rien n’est enregistré : chaque paquet repart de zéro.']],
         ['Que trouve-t-on dans « Les imams du hadith » ?', [
           'Depuis l’accueil, dans la partie « Le Compagnon ». La page présente les auteurs des grands recueils de hadiths : les deux Sahîh (Al-Boukhâriy et Mouslim), les quatre Sounan (Abou Dâwoud, At-Tirmidhiy, An-Nasâ’iy et Ibn Mâjah), ainsi que Mâlik et Ahmad Ibn Hanbal.',
@@ -6686,7 +6685,6 @@ class Component extends DCLogic {
       qHasLast: !!(qLast && qLast.s), qLastLabel: qLast && qLast.s ? (qLast.name || ('Sourate ' + qLast.s)) + ', verset ' + qLast.v : '',
       isFl: screen === 'flash',
       goFl: () => { this.setState({ flPhase: 'setup', flLvl: s.flLvl || 'all' }); this.go('flash'); },
-      goFlLex: () => { this.setState({ flPhase: 'setup', flLvl: s.lxLvl || 'all' }); this.go('flash'); },
       ...(() => {
         if (screen !== 'flash') return { flSetup: false, flPlay: false, flDone: false, flCard: {} };
         const fr = this.D().fr; const all = this.lexData(); const by = {}; all.forEach((x) => { by[x.id] = x; });
