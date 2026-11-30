@@ -541,7 +541,7 @@ Mode mémorisation
 <div style="margin-top: 14px; padding: 18px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-size: 26px; line-height: 1.2">S’exercer</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<button class="btn-b act" @click="startQcm" :style="`min-height: 48px; padding: 0 20px; border-radius: 12px; border: 0; background: ${accent}; color: var(--onaccent); font-size: 15px; font-weight: 700`">QCM</button>
+<button class="btn-a act" @click="startQcm" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">QCM</button>
 <button class="btn-a act" @click="startVf" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Vrai ou faux</button>
 <button class="btn-a act" @click="startTrous" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Texte à trous</button>
 <button class="btn-a act" @click="startMix" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Mélange</button>
@@ -647,7 +647,7 @@ Mode mémorisation
 <div style="margin-top: 14px; padding: 18px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-size: 26px; line-height: 1.2">S’exercer</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<button class="btn-b act" @click="startTQcm" :style="`min-height: 48px; padding: 0 20px; border-radius: 12px; border: 0; background: ${accent}; color: var(--onaccent); font-size: 15px; font-weight: 700`">QCM</button>
+<button class="btn-a act" @click="startTQcm" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">QCM</button>
 <button class="btn-a act" @click="startTVf" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Vrai ou faux</button>
 <button class="btn-a act" @click="startTTrous" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Texte à trous</button>
 <button class="btn-a act" @click="startTMix" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Mélange</button>
@@ -689,7 +689,7 @@ Mode mémorisation
 </template>
 <div style="margin-top: 14px; padding: 18px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-size: 26px; line-height: 1.2">S’exercer</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 10px"><button class="btn-b act" @click="startCQcm" :style="`min-height: 48px; padding: 0 20px; border-radius: 12px; border: 0; background: ${accent}; color: var(--onaccent); font-size: 15px; font-weight: 700`">Dans quelle situation&nbsp;?</button><button class="btn-a act" @click="startCOrdre" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Remets dans l’ordre</button><button class="btn-a act" @click="startCTrous" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Texte à trous</button><button class="btn-a act" @click="startCMix" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Mélange</button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button class="btn-a act" @click="startCQcm" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Dans quelle situation&nbsp;?</button><button class="btn-a act" @click="startCOrdre" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Remets dans l’ordre</button><button class="btn-a act" @click="startCTrous" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Texte à trous</button><button class="btn-a act" @click="startCMix" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Mélange</button></div>
 </div>
 <div style="display: flex; justify-content: center; padding-top: 4px"><button class="lift btn-a" @click="goHome" style="min-height: 52px; padding: 0 22px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); display: inline-flex; align-items: center; gap: 10px; font-size: 15.5px; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 20.5V11.5Q5.5 6.2 12 2.8Q18.5 6.2 18.5 11.5V20.5"></path><path d="M9.3 20.5V15Q9.3 12.4 12 10.6Q14.7 12.4 14.7 15V20.5"></path><path d="M3 20.5h18"></path></svg>Retour au sommaire</button></div>
 </section>
@@ -759,7 +759,7 @@ Mode mémorisation
 <div style="margin-top: 14px; padding: 18px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-size: 26px; line-height: 1.2">S’exercer</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<button class="btn-b act" @click="startRQcm" :style="`min-height: 48px; padding: 0 20px; border-radius: 12px; border: 0; background: ${accent}; color: var(--onaccent); font-size: 15px; font-weight: 700`">QCM</button>
+<button class="btn-a act" @click="startRQcm" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">QCM</button>
 <button class="btn-a act" @click="startRVf" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Vrai ou faux</button>
 <button class="btn-a act" @click="startRTrous" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Texte à trous</button>
 <button class="btn-a act" @click="startRMix" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Mélange</button>
@@ -843,7 +843,7 @@ Mode mémorisation
 <div style="margin-top: 14px; padding: 18px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-size: 26px; line-height: 1.2">S’exercer</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<button class="btn-b act" @click="startIQcm" :style="`min-height: 48px; padding: 0 20px; border-radius: 12px; border: 0; background: ${accent}; color: var(--onaccent); font-size: 15px; font-weight: 700`">QCM</button>
+<button class="btn-a act" @click="startIQcm" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">QCM</button>
 <button class="btn-a act" @click="startIVf" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Vrai ou faux</button>
 <button class="btn-a act" @click="startITrous" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Texte à trous</button>
 <button class="btn-a act" @click="startIMix" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Mélange</button>
@@ -928,7 +928,7 @@ Mode mémorisation
 <div style="margin-top: 14px; padding: 18px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-size: 26px; line-height: 1.2">S’exercer</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<button class="btn-b act" @click="startMQcm" :style="`min-height: 48px; padding: 0 20px; border-radius: 12px; border: 0; background: ${accent}; color: var(--onaccent); font-size: 15px; font-weight: 700`">QCM</button>
+<button class="btn-a act" @click="startMQcm" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">QCM</button>
 <button class="btn-a act" @click="startMVf" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Vrai ou faux</button>
 <button class="btn-a act" @click="startMTrous" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Texte à trous</button>
 <button class="btn-a act" @click="startMMix" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Mélange</button>
@@ -998,7 +998,7 @@ Mode mémorisation
 <div style="margin-top: 14px; padding: 18px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-size: 26px; line-height: 1.2">S’exercer</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<button class="btn-b act" @click="startChQcm" :style="`min-height: 48px; padding: 0 20px; border-radius: 12px; border: 0; background: ${accent}; color: var(--onaccent); font-size: 15px; font-weight: 700`">QCM</button>
+<button class="btn-a act" @click="startChQcm" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">QCM</button>
 <button class="btn-a act" @click="startChVf" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Vrai ou faux</button>
 <button class="btn-a act" @click="startChTrous" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Texte à trous</button>
 <button class="btn-a act" @click="startChMix" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Mélange</button>
