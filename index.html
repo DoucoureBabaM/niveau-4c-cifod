@@ -1939,7 +1939,7 @@ Recommencer
 <img src="assets/logo_web_globe.webp" alt="" loading="lazy" decoding="async" style="width: 34px; height: 34px; object-fit: contain; flex-shrink: 0; display: block">
 </a>
 </div>
-<template v-if="showVersion"><p style="margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted)">Version installée&nbsp;: {{appVersion}}</p>
+<template v-if="showVersion"><p style="margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted)">Version installée&nbsp;: {{verTxt}}</p>
 </template>
 </div>
 </footer>
@@ -7395,7 +7395,7 @@ class Component extends DCLogic {
       startCMix: () => this.start('mix', CTP),
       homeToc, homeLegend, homeComp, homeCompSub, homeLevels, hmDateG, hmDateH, hmDateAr, hmHasH, hjOpts, hjToday, wbShow, wbTitle, mt, mtWk, mtWkGo: () => this.mtWkGo(), mtWkClose: () => this.mtWkClose(), wbClose: () => this.setState({ wbDays: 0 }), wbResume: () => { this.setState({ wbDays: 0 }); if (this._qLast && this._qLast.s) this.qOpen(this._qLast.s, this._qLast.v || 1); }, rmOpts, rmT, rmFreq: (e) => { const v = parseInt(e && e.target ? e.target.value : '', 10); if (v >= 1 && v <= 7) this.setState({ rmF: v }); }, rmHref, rmSum, rmTime: (e) => { const v = e && e.target ? e.target.value : ''; if (/^\d\d:\d\d$/.test(v)) this.setState({ rmT: v }); }, rmGo: (e) => this.rmGo(e, rmF, rmT), homeIntro, homeProgLabel, homeProgrammeSub,
       progWeeks, progProgramme, lvl, isProgramme: screen === 'programme', goProgramme: () => this.go('programme'),
-      isHome: screen === 'home', isLearn: screen === 'learn', isLearnTypes: screen === 'learnTypes', isLearnRa: screen === 'learnRa', isInstall: screen === 'install', isInstalled: !!s.installed, showVersion: screen === 'home' && !!s.appVersion, appVersion: s.appVersion, isAbout: screen === 'about', isFaq: screen === 'faq', isPrivacy: screen === 'privacy', isSources: screen === 'sources', isFeatures: screen === 'features',
+      isHome: screen === 'home', isLearn: screen === 'learn', isLearnTypes: screen === 'learnTypes', isLearnRa: screen === 'learnRa', isInstall: screen === 'install', isInstalled: !!s.installed, showVersion: !!s.appVersion, appVersion: s.appVersion, verTxt: (() => { const m = /^(\d{4})-(\d{2})-(\d{2})-(\d+)$/.exec(s.appVersion || ''); if (!m) return s.appVersion || ''; const M = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']; const d = parseInt(m[3], 10); return (d === 1 ? '1er' : String(d)) + ' ' + M[parseInt(m[2], 10) - 1] + ' ' + m[1] + ' · v' + m[4]; })(), isAbout: screen === 'about', isFaq: screen === 'faq', isPrivacy: screen === 'privacy', isSources: screen === 'sources', isFeatures: screen === 'features',
       goBack: () => this.goBack(),
       // Retour : partout sauf à l’accueil ; dans une sourate, le lien « Les sourates » suffit quand on vient de la liste
       showBack: (() => { const nv = this._nav || ['home']; const prev = nv[nv.length - 1] === screen ? nv[nv.length - 2] : nv[nv.length - 1]; return screen !== 'home' && !(screen === 'quranRead' && prev === 'quranList'); })(),
