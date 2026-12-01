@@ -7082,7 +7082,7 @@ class Component extends DCLogic {
     if (screen === 'result') {
       const pct = Math.min(100, Math.round((s.score / total) * 100));
       let message = 'Reprends les fiches tranquillement, puis réessaie.';
-      if (pct === 100) message = 'Sans faute. Les signes sont acquis.';
+      if (pct === 100) message = 'Sans faute. C’est acquis.';
       else if (pct >= 80) message = 'Très bien. Encore un tour pour les rendre automatiques.';
       else if (pct >= 50) message = 'C’est en bonne voie. Relis les points à revoir, puis recommence.';
       if (s.mode === 'exam') message = pct >= 90 ? 'Excellent : tu es prêt pour l’examen.' : pct >= 70 ? 'Très bien. Revois les quelques points ci-dessous.' : pct >= 50 ? 'C’est la moyenne. Relis les chapitres où tu t’es trompé, puis refais un examen blanc.' : 'Reprends les fiches du niveau tranquillement, puis refais un examen blanc.';
