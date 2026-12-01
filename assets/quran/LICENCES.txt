@@ -61,6 +61,10 @@ Section Qur’ân : sources et licences
    (https://creativecommons.org/licenses/by/4.0/). Format : pour chaque verset, [durée, début mot 1, fin mot 1, …]
    en millisecondes ; « بَعْدَمَا » (2:181, 8:6, 13:37) est compté comme un seul mot, comme dans le texte Tanzil.
    L'audio n'est pas hébergé ici : il est lu depuis everyayah.com (© de chaque récitateur et producteur).
+   Exception, Hadi Touré (dossier t/hady-toure/) : minutage mot à mot de la Quranic Universal Library (Tarteel),
+   récitation 421 (https://qul.tarteel.ai/resources/recitation/421), aucune licence indiquée par la source ;
+   format : pour chaque verset, [début, fin, mot, début, fin, …] en millisecondes dans le fichier de la sourate.
+   Audio lu depuis download.quranicaudio.com (qdc/hadi_toure, un fichier par sourate ; © du récitateur et du producteur).
 
 - Repères de juz, de hizb et de quarts de hizb (index.html, fonction qRubRow) : liste HizbQuarterList du paquet
    quran-meta 7.0.0 (https://github.com/quran-center/quran-meta), lecture de Hafs, convertie en [sourate, verset].
