@@ -5486,7 +5486,7 @@ class Component extends DCLogic {
       if (!t || !url) throw NET;
       const whole = !t.url;
       const ac = whole && window.AbortController ? new AbortController() : null;
-      return fetch(url, ac ? { signal: ac.signal } : {}).then((r) => {
+      return (ac ? fetch(url, { signal: ac.signal }) : this.qOffGet(url)).then((r) => {
         if (!r.ok) throw NET;
         if (whole && +(r.headers.get('content-length') || 0) > MAXB) { try { ac && ac.abort(); } catch (e) {} throw LONG; }
         return r.arrayBuffer();
