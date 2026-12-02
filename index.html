@@ -1417,7 +1417,7 @@ Mode mémorisation
 <div class="feat-sec" style="display: flex; flex-direction: column"><h2 class="set-h">Par chapitre</h2>
 <template v-for="pc in progCards">
 <article class="prog-row" style="display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px"><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span :style="`font-size: 15.5px; font-weight: 400; font-style: italic; color: var(--muted)`">{{pc.chapter}}</span><h2 style="margin: 0; font-size: 19px; line-height: 1.3; font-weight: 700; text-wrap: balance">{{pc.title}}</h2></div><span :style="`font-size: 30px; font-weight: 700; letter-spacing: -0.02em; color: ${accent}; white-space: nowrap; font-variant-numeric: tabular-nums`">{{pc.pct}}&nbsp;%</span></div>
+<div style="display: flex; align-items: center; gap: 14px"><span :style="`position: relative; width: 46px; height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: ${pc.col}`"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true" style="position: absolute; left: 0; top: 0"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="9.5" y="9.5" width="27" height="27"></rect><rect x="9.5" y="9.5" width="27" height="27" transform="rotate(45 23 23)"></rect><circle cx="23" cy="23" r="12.5"></circle></g></svg><span :style="`position: relative; top: -0.31em; font-family: 'Amiri Quran', serif; ${pc.nfs} line-height: 1; color: var(--ink)`">{{pc.num}}</span></span><div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 13.5px; font-style: italic; color: var(--muted)">{{pc.chapter}}</span><h2 style="margin: 0; font-size: 18.5px; line-height: 1.25; font-weight: 500; text-wrap: balance">{{pc.title}}</h2><span v-if="pc.ar" lang="ar" dir="rtl" :style="`align-self: flex-start; font-family: var(--arfont, 'Hafs'), 'Hafs', 'Amiri Quran', serif; font-size: calc(19px * var(--ar, 1)); line-height: 1.75; color: ${pc.col}`">{{pc.ar}}</span></div><template v-if="pc.med"><span :class="ppc.medCls" role="img" :aria-label="ppc.medAria" :title="ppc.medAria"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="md-f" d="M12 1.5l2.6 4.2 4.8-1.2-1.2 4.8 4.3 2.7-4.3 2.7 1.2 4.8-4.8-1.2L12 22.5l-2.6-4.2-4.8 1.2 1.2-4.8L1.5 12l4.3-2.7-1.2-4.8 4.8 1.2z" fill="currentColor"></path><circle cx="12" cy="12" r="5.3" fill="var(--surface)" stroke="currentColor" stroke-width="1"></circle><circle class="md-c" cx="12" cy="12" r="2.1" fill="currentColor"></circle></svg></span></template><span :style="`font-size: 30px; font-weight: 700; letter-spacing: -0.02em; color: ${accent}; white-space: nowrap; font-variant-numeric: tabular-nums`">{{pc.pct}}&nbsp;%</span></div>
 <div aria-hidden="true" style="height: 8px; border-radius: 999px; background: var(--surface3); overflow: hidden"><div :style="`height: 100%; width: ${pc.barW}; background: var(--gold); border-radius: 999px`"></div></div>
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted)">{{pc.detail}}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><template v-for="b in pc.bests"><span style="display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--line); font-size: 13px; font-weight: 700">{{b.label}}&nbsp;: <span style="font-variant-numeric: tabular-nums">{{b.value}}</span></span></template></div>
@@ -6590,23 +6590,23 @@ class Component extends DCLogic {
     const progAll = { pct: allPct, barW: allPct + '%',
       sub: allSeen ? plural(allOk, 'question maîtrisée', 'questions maîtrisées') + ' sur ' + allTotal + (allKo ? ' · ' + plural(allKo, 'erreur', 'erreurs') + ' à revoir' : '') : 'Commence un exercice pour suivre tes progrès' };
     const chapters = [
-      { tp: 'ra', chapter: '4C · Chapitre 9', title: 'Les règles de la lettre Ra', st: progR },
-      { tp: 'types', chapter: '4C · Chapitre 11', title: 'Les types d’arrêts', st: progT },
-      { tp: 'signes', chapter: '4C · Chapitre 15', title: 'Les signes conventionnels des arrêts', st: progS },
-      { tp: 'c15', chapter: '4C · Chapitre 15 (suite)', title: 'Les signes conventionnels liés à la lecture', st: progC15 },
-      { tp: 'comp', chapter: 'Le Compagnon, niveau 4C', title: 'Invocations du Qour’ane & de la Sounna', st: progC4, modes: ['qcm', 'ordre', 'trous', 'mix'] },
-      { tp: 'idgham', chapter: '4B · Chapitre 8', title: 'Les différents types d’assimilations', st: progI },
-      { tp: 'madd', chapter: '4B · Chapitre 10', title: 'Les prolongations', st: progM },
-      { tp: 'comp4b', chapter: 'Le Compagnon, niveau 4B', title: 'Invocations du Qour’ane & de la Sounna', st: progCB, modes: ['qcm', 'ordre', 'trous', 'mix'] }
+      { tp: 'ra', chapter: '4C · Chapitre 9', title: 'Les règles de la lettre Ra', st: progR, n: 9, ar: 'أَحۡكَامُ ٱلرَّاءِ', col: 'var(--tafkhim)' },
+      { tp: 'types', chapter: '4C · Chapitre 11', title: 'Les types d’arrêts', st: progT, n: 11, ar: 'أَنۡوَاعُ ٱلۡوَقۡفِ' },
+      { tp: 'signes', chapter: '4C · Chapitre 15', title: 'Les signes conventionnels des arrêts', st: progS, n: 15, ar: 'عَلَامَاتُ ٱلۡوَقۡفِ' },
+      { tp: 'c15', chapter: '4C · Chapitre 15 (suite)', title: 'Les signes conventionnels liés à la lecture', st: progC15, n: 15, ar: (Object.values(D.CH4C)[0] || {}).ar },
+      { tp: 'comp', chapter: 'Le Compagnon, niveau 4C', title: 'Invocations du Qour’ane & de la Sounna', ar: 'ٱلۡأَذۡكَارُ', st: progC4, modes: ['qcm', 'ordre', 'trous', 'mix'] },
+      { tp: 'idgham', chapter: '4B · Chapitre 8', title: 'Les différents types d’assimilations', st: progI, n: 8, ar: 'ٱلۡإِدۡغَامُ', col: 'var(--ghunna)' },
+      { tp: 'madd', chapter: '4B · Chapitre 10', title: 'Les prolongations', st: progM, n: 10, ar: 'ٱلۡمَدُّ', col: 'var(--madd)' },
+      { tp: 'comp4b', chapter: 'Le Compagnon, niveau 4B', title: 'Invocations du Qour’ane & de la Sounna', ar: 'ٱلۡأَذۡكَارُ', st: progCB, modes: ['qcm', 'ordre', 'trous', 'mix'] }
 ,
-      ...Object.keys(D.CH4A).map((k) => ({ tp: k, chapter: 'Niveau 4A, chapitre ' + D.CH4A[k].num, title: D.CH4A[k].title, st: progA[k] })),
-      { tp: 'comp4a', chapter: 'Le Compagnon, niveau 4A', title: 'Invocations du Qour’ane & de la Sounna', st: progCA, modes: ['qcm', 'ordre', 'trous', 'mix'] }
+      ...Object.keys(D.CH4A).map((k) => ({ tp: k, chapter: 'Niveau 4A, chapitre ' + D.CH4A[k].num, title: D.CH4A[k].title, st: progA[k], n: D.CH4A[k].num, ar: D.CH4A[k].ar, col: ({ a3: 'var(--tafkhim)', a4: 'var(--ghunna)', a5: 'var(--qalqala)', a6: 'var(--ghunna)', a7: 'var(--ghunna)' })[k] })),
+      { tp: 'comp4a', chapter: 'Le Compagnon, niveau 4A', title: 'Invocations du Qour’ane & de la Sounna', ar: 'ٱلۡأَذۡكَارُ', st: progCA, modes: ['qcm', 'ordre', 'trous', 'mix'] }
     ].filter((c) => (is4ALevel ? Object.keys(D.CH4A).concat(['comp4a']) : (is4BLevel ? ['idgham', 'madd', 'comp4b'] : ['ra', 'types', 'signes', 'c15', 'comp'])).includes(c.tp));
     const modeNames = { qcm: 'QCM', vf: 'Vrai ou faux', trous: 'Texte à trous', mix: 'Mélange', ordre: 'Dans l’ordre' };
     // Étoile à 8 branches : chaque branche vaut 12,5 % de la maîtrise du niveau et se remplit depuis le centre.
     const progStar = { pct: allPct, level: 'Niveau ' + s.level, sub: progAll.sub, aria: 'Niveau ' + s.level + ' : ' + allPct + ' % maîtrisé' };
     const progCards = chapters.map((c) => ({
-      chapter: c.chapter.replace(/ · /g, ', '), title: c.title, pct: c.st.pct, barW: c.st.barW,
+      chapter: c.chapter.replace(/ · /g, ', '), title: c.title, ar: c.ar || '', col: c.col || 'var(--gold)', num: c.n ? String(c.n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : '', nfs: 'font-size: ' + (String(c.n || '').length > 1 ? 15 : 19) + 'px;', ...(() => { const r = this.medRank(c.st); return { med: r > 0, medCls: 'md md-sm md-' + ['', 'bronze', 'argent', 'or'][r], medAria: ['', 'Médaillon de bronze', 'Médaillon d’argent', 'Médaillon d’or'][r] }; })(), pct: c.st.pct, barW: c.st.barW,
       detail: plural(c.st.ok, 'question maîtrisée', 'questions maîtrisées') + ' sur ' + c.st.total + ' · ' + plural(c.st.seen, 'déjà vue', 'déjà vues'),
       bests: (c.modes || ['qcm', 'vf', 'trous', 'mix']).map((m) => { const b = s.best[this.bankKey(m, c.tp)]; return { label: ((c.tp === 'comp' || c.tp === 'comp4b' || c.tp === 'comp4a') && m === 'qcm') ? 'Situations' : modeNames[m], value: b ? b.score + '/' + b.total : '—' }; }),
       hasKo: c.st.ko > 0, koLabel: plural(c.st.ko, 'question', 'questions'), allGood: c.st.seen > 0 && c.st.ko === 0,
