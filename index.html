@@ -6177,7 +6177,7 @@ class Component extends DCLogic {
   }
 
   exStop() {
-    clearInterval(this._exT); this._exT = null;
+    clearInterval(this._exT); this._exT = null; clearTimeout(this._exEndT); this._exEndT = null;
     if (this._exA) { try { this._exA.pause(); this._exA.muted = false; } catch (e) {} }
     if (this.S().exAu) this.setState({ exAu: '', exAuSt: '' });
   }
@@ -6205,7 +6205,10 @@ class Component extends DCLogic {
         const t = info.vt[v]; if (!t) continue;
         const sg = (w) => t.seg.find((x) => x[0] === w);
         const w1 = v === sp[0][0] ? sg(sp[0][1]) : null, w2 = v === sp[1][0] ? sg(sp[1][1]) : null;
-        const st = w1 ? w1[1] : t.from, en = w2 ? w2[2] + 250 : this.qVerseEnd(info, v);
+        // Fin au milieu d’un verset : on coupe à la fin du dernier mot, jamais dans le mot suivant
+        // (les mots se suivent sans blanc : l’ancienne marge de 250 ms faisait entendre le début du mot suivant).
+        const nw = w2 ? sg(w2[0] + 1) : null;
+        const st = w1 ? w1[1] : t.from, en = w2 ? (nw ? Math.min(w2[2] + 250, Math.max(w2[2], nw[1] - 40)) : this.qVerseEnd(info, v)) : this.qVerseEnd(info, v);
         list.push({ url: info.pv ? t.url : info.url, st: Math.max(t.from, st - 120), en });
       }
       if (!list.length) { this.exStop(); this.flash('Ce passage n’a pas de minutage chez ce récitateur.'); return; }
@@ -6230,7 +6233,11 @@ class Component extends DCLogic {
           tgt = null; a.muted = false;
         }
         if (!a.paused && this.S().exAuSt === 'loading' && ms >= it.st - 200) this.setState({ exAuSt: 'playing' });
-        if (ms >= it.en || a.ended) { i++; if (i < list.length) go(); else this.exStop(); }
+        // Le minuteur passe toutes les 50 ms : près de la fin, on programme l’arrêt au moment exact.
+        if (!a.paused && ms < it.en && it.en - ms < 160 && !this._exEndT) {
+          const i0 = i; this._exEndT = setTimeout(() => { this._exEndT = null; if (this.S().exAu === key && i === i0) { i++; if (i < list.length) go(); else this.exStop(); } }, Math.max(0, (it.en - ms) / (a.playbackRate || 1)));
+        }
+        if (ms >= it.en || a.ended) { clearTimeout(this._exEndT); this._exEndT = null; i++; if (i < list.length) go(); else this.exStop(); }
       }, 50);
       go();
     }).catch(() => {
