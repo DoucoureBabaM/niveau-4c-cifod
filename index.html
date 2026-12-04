@@ -1243,7 +1243,9 @@ Mode mémorisation
 <input class="cr-in" type="text" :value="crNom" @input="crNomIn" maxlength="40" autocomplete="given-name" placeholder="Ex.&nbsp;: Aminata"></label>
 <label class="cr-form">Numéro WhatsApp du cheikh (facultatif)
 <input class="cr-in" type="tel" :value="crTel" @input="crTelIn" maxlength="20" inputmode="tel" placeholder="Ex.&nbsp;: 225 07 00 00 00 00"></label>
-<p class="cr-hint">Avec l’indicatif du pays, sans le +. Sans numéro, WhatsApp te laisse choisir la conversation. Ces deux réglages restent sur ton téléphone.</p>
+<label class="cr-form">Ton numéro WhatsApp (pour recevoir la correction)
+<input class="cr-in" type="tel" :value="crMoi" @input="crMoiIn" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="Ex.&nbsp;: 225 05 00 00 00 00"></label>
+<p class="cr-hint">Numéros avec l’indicatif du pays, sans le +. Avec ton numéro, le cheikh te renvoie la correction directement dans ta conversation. Sans numéro du cheikh, WhatsApp te laisse choisir la conversation. Ces réglages restent sur ton téléphone.</p>
 </div>
 <div class="cr-btns"><button class="lift btn-b" @click="crSend" style="min-height: 52px; padding: 0 22px; border-radius: 14px; border: 0; background: var(--accent); color: var(--onaccent); font-size: 16px; font-weight: 700">Envoyer au cheikh (WhatsApp)</button></div>
 </section>
@@ -1342,6 +1344,7 @@ Mode mémorisation
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; align-items: center">
 <div class="cr-btns"><button class="lift btn-b" @click="chkSend" style="min-height: 52px; padding: 0 22px; border-radius: 14px; border: 0; background: var(--accent); color: var(--onaccent); font-size: 16px; font-weight: 700">Renvoyer à l’élève (WhatsApp)</button><button class="lift btn-a" @click="chkCopy" style="min-height: 52px; padding: 0 22px; font-size: 15.5px; font-weight: 700">Copier le lien</button></div>
+<p v-if="!chkW" class="cr-hint" style="text-align: center">WhatsApp te demandera de choisir la conversation de l’élève&nbsp;: choisis-la, puis touche Envoyer.</p>
 <p class="cr-hint" style="text-align: center">Ta note vocale, si tu en fais une, s’envoie à part dans WhatsApp.</p>
 <p v-if="chkSent" class="cr-hint" style="text-align: center; color: var(--goldtext); font-weight: 700">Correction prête. Si WhatsApp ne s’est pas ouvert, copie le lien et envoie-le à l’élève.</p>
 </div>
@@ -1870,7 +1873,7 @@ Mode mémorisation
 <p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">L’application est totalement gratuite et sans aucune publicité. Tes données ne sont ni vendues, ni partagées, ni exploitées&nbsp;: il n’y a aucune monétisation.</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">De plus, elle fonctionne hors ligne (sans connexion internet), sauf l’écoute des récitateurs du Qur’ân&nbsp;: l’audio est alors lu depuis EveryAyah (QuranicAudio pour Hadi Touré), sans qu’aucune donnée personnelle ne leur soit envoyée. L’audio des sourates lues en classe ou à domicile peut aussi être téléchargé et gardé sur ton appareil.</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">Si tu t’enregistres en récitant le Qur’ân, ta voix reste uniquement sur ton appareil (le dernier enregistrement de chaque verset). Elle n’est jamais envoyée, et tu peux l’effacer à tout moment dans Paramètres.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">«&nbsp;Mes corrections&nbsp;» passe uniquement par WhatsApp, sur ton téléphone&nbsp;: le lien envoyé au cheikh ne contient que ton prénom, le passage et un numéro d’envoi, et le lien qu’il te renvoie ne contient que sa note, les règles cochées et sa remarque. Aucun serveur ne les reçoit&nbsp;; les corrections restent sur ton appareil.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">«&nbsp;Mes corrections&nbsp;» passe uniquement par WhatsApp, sur ton téléphone&nbsp;: le lien envoyé au cheikh ne contient que ton prénom, ton numéro WhatsApp si tu l’as indiqué (pour qu’il te réponde directement), le passage et un numéro d’envoi, et le lien qu’il te renvoie ne contient que sa note, les règles cochées et sa remarque. Aucun serveur ne les reçoit&nbsp;; les corrections restent sur ton appareil.</p>
 </div>
 <div style="display: flex; justify-content: flex-start"><button class="btn-a" @click="goHome" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Retour à l’accueil</button></div>
 </section>
@@ -3916,7 +3919,7 @@ class Component extends DCLogic {
 
   componentDidMount() {
     // v459 : corrections reçues du Cheikh, et lien de correction ouvert depuis WhatsApp
-    try { const rc = localStorage.getItem('waqf-corr'); if (rc) { const c = JSON.parse(rc); if (c && Array.isArray(c.L)) this.setState({ cr: { cfg: Object.assign({ nom: '', tel: '' }, c.cfg || {}), L: c.L } }); } } catch (e) {}
+    try { const rc = localStorage.getItem('waqf-corr'); if (rc) { const c = JSON.parse(rc); if (c && Array.isArray(c.L)) this.setState({ cr: { cfg: Object.assign({ nom: '', tel: '', moi: '' }, c.cfg || {}), L: c.L } }); } } catch (e) {}
     setTimeout(() => this.crHash(), 0);
     window.addEventListener('hashchange', () => this.crHash());
     try {
@@ -4341,8 +4344,8 @@ class Component extends DCLogic {
       ]],
       ['Section Qur’ân', [
         ['Comment faire corriger ma récitation par mon cheikh ?', [
-          'Accueil, partie « Le Qur’ân », touche « Mes corrections », puis « Nouvelle récitation ». Choisis la sourate et les versets (de 5 à 10, c’est l’idéal), écris ton prénom et le numéro WhatsApp du cheikh, puis touche « Envoyer au cheikh (WhatsApp) ».',
-          'Dans WhatsApp, ajoute ta note vocale sous le message. Le cheikh touche le lien, donne une note sur 20, coche les règles à revoir et les versets à reprendre, puis te renvoie un lien. Touche ce lien : la correction s’enregistre dans « Mes corrections ».']],
+          'Accueil, partie « Le Qur’ân », touche « Mes corrections », puis « Nouvelle récitation ». Choisis la sourate et les versets (de 5 à 10, c’est l’idéal), écris ton prénom, ton numéro WhatsApp et celui du cheikh, puis touche « Envoyer au cheikh (WhatsApp) ».',
+          'Dans WhatsApp, ajoute ta note vocale sous le message. Le cheikh touche le lien, donne une note sur 20, coche les règles à revoir et les versets à reprendre, puis te renvoie un lien. Avec ton numéro, ce lien arrive directement dans ta conversation ; sans lui, le cheikh doit choisir ta conversation dans WhatsApp. Touche ce lien : la correction s’enregistre dans « Mes corrections ».']],
         ['Le lien du cheikh s’ouvre dans Safari et pas dans l’application : que faire ?', [
           'Sur iPhone, les liens de WhatsApp s’ouvrent dans Safari, qui ne partage pas sa mémoire avec l’application installée. Dans WhatsApp, appuie longuement sur le lien du cheikh et choisis « Copier ». Ouvre l’application, « Mes corrections », touche « Coller une correction », colle le lien et touche « Enregistrer ».',
           'Si la page s’est déjà ouverte dans Safari, touche « Copier le lien » en bas de la correction, puis colle-le dans l’application de la même façon.']],
@@ -6800,7 +6803,7 @@ class Component extends DCLogic {
     return (this._crR = { F, G, by });
   }
 
-  crData() { const c = this.S().cr; return c && c.L ? c : { cfg: { nom: '', tel: '' }, L: [] }; }
+  crData() { const c = this.S().cr; return c && c.L ? c : { cfg: { nom: '', tel: '', moi: '' }, L: [] }; }
   crPut(cr) { this.setState({ cr }); try { localStorage.setItem('waqf-corr', JSON.stringify(cr)); } catch (e) {} }
   crBase() { return /^https?:$/.test(location.protocol) ? location.origin + location.pathname : 'https://tadjwiid-cifod.netlify.app/'; }
   crId() { return (Date.now().toString(36).slice(-7) + Math.random().toString(36).slice(2, 7)).slice(0, 12); }
@@ -6812,7 +6815,7 @@ class Component extends DCLogic {
   crIosWeb() { return /iPhone|iPad|iPod/.test(navigator.userAgent) && !(window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)); }
 
   // Lien du Cheikh (aller) et lien de l’élève (retour). « z=1 » ferme le lien : un signe collé à la fin par WhatsApp ne touche rien d’utile.
-  crLinkChk(it) { const q = new URLSearchParams({ s: it.s, a: it.a, b: it.b, i: it.i }); if (it.e) q.set('e', it.e); q.set('z', '1'); return this.crBase() + '#corriger&' + q.toString(); }
+  crLinkChk(it) { const q = new URLSearchParams({ s: it.s, a: it.a, b: it.b, i: it.i }); if (it.e) q.set('e', it.e); const w = it.w || String(this.crData().cfg.moi || '').replace(/\D/g, '').slice(0, 15); if (w) q.set('w', w); q.set('z', '1'); return this.crBase() + '#corriger&' + q.toString(); }
   crLinkCor(it, c) {
     const q = new URLSearchParams({ s: it.s, a: it.a, b: it.b, i: it.i });
     if (it.e) q.set('e', it.e);
@@ -6824,7 +6827,8 @@ class Component extends DCLogic {
     const s = +p.get('s'), a = +p.get('a'), b = +p.get('b');
     if (![s, a, b].every(Number.isInteger) || s < 1 || s > 114 || a < 1 || b < a || b > 286 || b - a > 29) return null;
     const i = String(p.get('i') || '').toLowerCase();
-    return { s, a, b, i: /^[a-z0-9]{1,12}$/.test(i) ? i : '', e: String(p.get('e') || '').trim().slice(0, 40), p };
+    const w = String(p.get('w') || '').replace(/\D/g, '');
+    return { s, a, b, i: /^[a-z0-9]{1,12}$/.test(i) ? i : '', e: String(p.get('e') || '').trim().slice(0, 40), w: w.length >= 8 && w.length <= 15 ? w : '', p };
   }
 
   // Lien ouvert depuis WhatsApp : adresse « …#corriger&… » ou « …#correction&… »
@@ -6841,7 +6845,7 @@ class Component extends DCLogic {
     if (!o) { this.flash('Ce lien de correction est incomplet.'); return; }
     this.qLoadIndex();
     if (h.indexOf('corriger') === 0) {
-      this.setState({ chk: { s: o.s, a: o.a, b: o.b, i: o.i, e: o.e, n: null, r: [], v: '-'.repeat(o.b - o.a + 1), t: '', open: {}, sent: false } });
+      this.setState({ chk: { s: o.s, a: o.a, b: o.b, i: o.i, e: o.e, w: o.w, n: null, r: [], v: '-'.repeat(o.b - o.a + 1), t: '', open: {}, sent: false } });
       this.go('chk');
     } else this.crImport(o);
   }
@@ -6905,7 +6909,7 @@ class Component extends DCLogic {
   }
   crSend() {
     const S = this.S(), N = S.crN, cr = this.crData();
-    const it = { i: this.crId(), s: N.s, a: N.a, b: N.b, d: Date.now(), e: (cr.cfg.nom || '').trim().slice(0, 40), c: null };
+    const it = { i: this.crId(), s: N.s, a: N.a, b: N.b, d: Date.now(), e: (cr.cfg.nom || '').trim().slice(0, 40), w: (cr.cfg.moi || '').replace(/\D/g, '').slice(0, 15), c: null };
     this.crPut(Object.assign({}, cr, { L: [it].concat(cr.L).slice(0, 200) }));
     this.crWa((cr.cfg.tel || '').replace(/\D/g, ''), this.crMsg(it));
     this.setState({ crSel: it.i, crDel: '' });
@@ -6944,7 +6948,8 @@ class Component extends DCLogic {
     this._chkU = u;
     const msg = 'Correction de ta récitation (sourate ' + this.crSur(C.s) + ', ' + this.crVs(C.a, C.b) + '). Note : ' + c.n + '/20. Touche ce lien pour l’enregistrer dans l’application : ' + u;
     this.chkSet({ sent: true });
-    this.crWa('', msg);
+    // Numéro de l’élève dans le lien : WhatsApp ouvre directement sa conversation (sinon il faut la choisir)
+    this.crWa(C.w || '', msg);
   }
   chkCopy() { const C = this.S().chk; if (C.n == null) { this.flash('Choisis d’abord une note.'); return; } this.crCopy(this._chkU || this.crLinkCor(C, this.chkC())); }
 
@@ -6982,7 +6987,8 @@ class Component extends DCLogic {
         crBPick: (e) => put({ b: +e.target.value }),
         crNCount: (N.b - N.a + 1) + (N.b > N.a ? ' versets' : ' verset'),
         crNWarn: N.b - N.a + 1 > 10,
-        crNom: cr.cfg.nom || '', crTel: cr.cfg.tel || '',
+        crNom: cr.cfg.nom || '', crTel: cr.cfg.tel || '', crMoi: cr.cfg.moi || '',
+        crMoiIn: (e) => this.crCfg('moi', e.target.value.replace(/[^\d+ ]/g, '').slice(0, 20)),
         crNomIn: (e) => this.crCfg('nom', e.target.value.slice(0, 40)),
         crTelIn: (e) => this.crCfg('tel', e.target.value.replace(/[^\d+ ]/g, '').slice(0, 20)),
         crSend: () => this.crSend()
@@ -7046,7 +7052,7 @@ class Component extends DCLogic {
         }),
         chkVsList: C.v.split('').map((ch, j) => ({ key: j, n: C.a + j, ok: ch === '1', ko: ch === '0', setOk: () => this.chkV(j, '1'), setKo: () => this.chkV(j, '0') })),
         chkT: C.t, chkTIn: (e) => this.chkSet({ t: e.target.value.slice(0, 300) }), chkTLeft: 300 - (C.t || '').length,
-        chkSent: !!C.sent,
+        chkSent: !!C.sent, chkW: !!C.w,
         chkSend: () => this.chkSend(), chkCopy: () => this.chkCopy()
       });
     }
