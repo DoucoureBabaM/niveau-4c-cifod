@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test zoom</title>
+<!-- v465 : page de test temporaire (zoom à deux doigts sur iPhone) ; ?b=1 ajoute une barre collée en bas -->
+<style>
+body{margin:0;background:#F5F6F1;color:#17231F;font:17px/1.5 Georgia,serif}
+main{padding:24px 20px 48px}
+h1{font-size:30px;margin:0 0 12px}
+p{margin:0 0 14px}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #C9A660;padding:14px 20px;text-align:center;font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+<h1>Test du zoom</h1>
+<p>Agrandis cette page à deux doigts, comme dans l'application. Regarde si le bas de l'écran s'efface.</p>
+<div id="t"></div>
+</main>
+<div class="bar" id="bar" hidden>Barre collée en bas</div>
+<script>
+var t=document.getElementById('t'),h='';
+for(var i=1;i<=60;i++)h+='<p>Paragraphe '+i+'. Le tadjwîd est l’art de bien réciter le Qur’ân, en donnant à chaque lettre son droit et son dû.</p>';
+t.innerHTML=h;
+if(/[?&]b=1/.test(location.search))document.getElementById('bar').hidden=false;
+</script>
+</body>
+</html>
