@@ -200,8 +200,8 @@ button.btn-a.q-sn{align-items:center!important;text-align:center!important;--bh:
 @font-face{font-family:'Hafs';src:url('assets/kfgqpc_hafs.woff2') format('woff2');font-display:swap}
 @font-face{font-family:'ArPunct';src:url('assets/arpunct.woff2') format('woff2');unicode-range:U+060C,U+061B,U+061F;font-display:swap}
 body{margin:0;background:#F5F6F1}
-/* v340 : la page ne défile plus ; seul #shell défile (barre du bas en sticky, plus de position fixed : bug iPhone) */
-html,body{height:100%;overflow:hidden;overflow:clip}
+/* v462 : la page défile de nouveau elle-même (iPhone : avec #shell en position fixed, le bas s'effaçait au zoom à deux doigts) */
+html,body{overflow-x:clip}
 body:has([data-theme="dark"]){background:#0E1424}
 *{box-sizing:border-box}
 button,input{font:inherit;color:inherit}
@@ -215,7 +215,7 @@ a{color:var(--accent,#0B5D4B)}a:hover{opacity:.85}
 @keyframes scrR{from{opacity:0;transform:translateX(64px)}to{opacity:1;transform:none}}
 @keyframes scrL{from{opacity:0;transform:translateX(-64px)}to{opacity:1;transform:none}}
 @keyframes scrF{from{opacity:0}to{opacity:1}}
-#shell{overflow-x:hidden}
+#shell{overflow-x:clip}
 .rise{animation:scrR .4s cubic-bezier(.25,.6,.3,1) backwards}
 [data-nav="back"] .rise{animation-name:scrL}
 .rise.rise-fade,[data-nav="back"] .rise.rise-fade{animation-name:scrF;animation-duration:.3s}
@@ -394,7 +394,7 @@ textarea.cr-in{min-height:110px;padding:12px 14px;line-height:1.5;resize:vertica
 <body>
 <div id="app" v-cloak>
 <div id="splash" class="splash" aria-hidden="true"><img src="assets/logo_ouverture.webp" alt="" width="577" height="600" fetchpriority="high" decoding="async"></div>
-<div id="shell" :data-theme="themeName" :style="`${themeVars} padding-top: env(safe-area-inset-top, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); box-sizing: border-box; position: fixed; top: 0; right: 0; bottom: 0; left: 0; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; background: var(--bg); color: var(--ink); font-family: 'Alegreya', 'ArPunct', var(--arfont, 'Hafs'), 'Hafs', 'Amiri', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column`">
+<div id="shell" :data-theme="themeName" :style="`${themeVars} padding-top: env(safe-area-inset-top, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); box-sizing: border-box; position: relative; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--ink); font-family: 'Alegreya', 'ArPunct', var(--arfont, 'Hafs'), 'Hafs', 'Amiri', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column`">
 
 <header class="girih" style="border-bottom: 1px solid var(--line)">
 <div class="app-bar" style="max-width: 760px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
@@ -5554,7 +5554,7 @@ class Component extends DCLogic {
   qRuleGo(c) {
     const R = this.qRuleInfo(c); if (!R || !R.go) return;
     const g = R.go;
-    try { this._qBackY = (document.getElementById('shell') || document.scrollingElement).scrollTop; } catch (x) {}
+    try { this._qBackY = document.scrollingElement.scrollTop; } catch (x) {}
     this.setState({ qRule: null });
     if (g.level !== this.S().level) this.setLevel(g.level);
     if (g.chap) this.setState({ chap: g.chap });
@@ -6137,7 +6137,7 @@ class Component extends DCLogic {
   }
 
   top() {
-    try { (document.getElementById('shell') || document.scrollingElement).scrollTo(0, 0); } catch (e) {}
+    try { document.scrollingElement.scrollTo(0, 0); } catch (e) {}
   }
 
   count() {
@@ -6573,7 +6573,7 @@ class Component extends DCLogic {
     else this.setState({ screen });
     this.top();
     // Retour au lecteur après une fiche ouverte depuis une lettre : même hauteur qu’avant
-    if (screen === 'quranRead' && this._qBackY != null) { const y = this._qBackY; this._qBackY = null; setTimeout(() => { try { (document.getElementById('shell') || document.scrollingElement).scrollTo(0, y); } catch (x) {} }, 60); }
+    if (screen === 'quranRead' && this._qBackY != null) { const y = this._qBackY; this._qBackY = null; setTimeout(() => { try { document.scrollingElement.scrollTo(0, y); } catch (x) {} }, 60); }
   }
 
   start(mode, topic) {
@@ -8023,10 +8023,8 @@ if (comp.componentDidMount) comp.componentDidMount();
 (function () {
   const typing = () => { const el = document.activeElement; return !!el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName); };
   const reset = () => { if ((window.scrollY || document.documentElement.scrollTop || document.body.scrollTop) && !typing()) { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } };
-  window.addEventListener('scroll', reset, { passive: true });
-  document.addEventListener('focusout', function () { setTimeout(reset, 300); });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) reset(); });
-  window.addEventListener('pageshow', reset);
+  // v462 : garde retirée, la page défile de nouveau elle-même.
+  void reset;
 })();
 // Mode hors ligne et mise à jour automatique (v355 : plus de bandeau ni de bouton).
 // La nouvelle version s’installe seule ; la page se recharge quand l’appli passe en arrière-plan,
