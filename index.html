@@ -335,6 +335,8 @@ section.rw-page .rw-info{grid-column:2;grid-row:3;align-self:start;margin-top:0!
 #rw-frame .rw-ctl,#rh-frame .rw-ctl{top:calc(100% + 10px);bottom:auto;left:0;right:0;width:max-content;margin:0 auto;flex-direction:row}
 /* v473 : carte des lectures, zoom dans la colonne de droite, sous la fiche (copie .rw-ctl2 ; celle de la carte est masquée) */
 #rw-frame .rw-mapwrap .rw-ctl{display:none}
+  /* v474 : filtres, fiche et zoom alignés sur le haut de la carte dessinée (--rwTop posé par rwAlign) */
+  section.rw-page:has(#rw-frame)>.rw-filt{margin-top:var(--rwTop,0px)!important}
 #rw-frame .rw-ctl2{display:flex;position:static;grid-column:2;grid-row:4;align-self:start;flex-direction:row;margin:14px 0 0}
 }
 @media (min-width:1100px){
@@ -5306,11 +5308,27 @@ class Component extends DCLogic {
       box.innerHTML = '<svg viewBox="0 0 ' + g.w + ' ' + g.h + '" role="img" aria-label="Carte du monde : lecture la plus récitée dans chaque pays"><rect class="rw-sea" width="' + g.w + '" height="' + g.h + '"></rect><g>' + ps + '</g></svg>';
       const old = this._rw;
       this._rw = { box, svg: box.querySelector('svg'), g: box.querySelector('g'), w: g.w, h: g.h, k: old && old.k || 1, x: old && old.x || 0, y: old && old.y || 0 };
-      this.rwWire(); if (!old) this.rwReset(); else this.rwApply(); this.rwPaint();
+      this.rwWire(); if (!old) this.rwReset(); else this.rwApply(); this.rwPaint(); this.rwAlign();
     };
     if (this._rwGeo) { draw(this._rwGeo); return; }
     fetch('assets/riwayat_map.json').then((r) => r.json()).then((g) => { this._rwGeo = g; if (document.getElementById('rw-map') === box) draw(g); })
       .catch(() => { box.textContent = 'La carte n’a pas pu être chargée.'; });
+  }
+
+  // v474 : ordinateur, haut des filtres des lectures (fiche et zoom dessous) aligné sur le haut de la carte (variable --rwTop)
+  rwAlign() {
+    const set = () => {
+      const fr = document.getElementById('rw-frame'); if (!fr) return;
+      const sec = fr.closest('section'); const mp = document.getElementById('rw-map'); const inf = sec && sec.querySelector('.rw-filt');
+      if (!sec || !mp || !inf) return;
+      if (window.innerWidth < 1100) { sec.style.removeProperty('--rwTop'); return; }
+      const d = mp.getBoundingClientRect().top - inf.getBoundingClientRect().top + (parseFloat(getComputedStyle(inf).marginTop) || 0);
+      sec.style.setProperty('--rwTop', Math.max(0, Math.round(d)) + 'px');
+    };
+    set();
+    if (!this._rwRO && window.ResizeObserver) this._rwRO = new ResizeObserver(() => set());
+    const wr = document.querySelector('#rw-frame .rw-mapwrap');
+    if (this._rwRO && wr) { this._rwRO.disconnect(); this._rwRO.observe(wr); }
   }
 
   rwWire() {
