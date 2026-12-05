@@ -5322,7 +5322,9 @@ class Component extends DCLogic {
       const sec = fr.closest('section'); const mp = document.getElementById('rw-map'); const inf = sec && sec.querySelector('.rw-filt');
       if (!sec || !mp || !inf) return;
       if (window.innerWidth < 1100) { sec.style.removeProperty('--rwTop'); return; }
-      const d = mp.getBoundingClientRect().top - inf.getBoundingClientRect().top + (parseFloat(getComputedStyle(inf).marginTop) || 0);
+      // v475 : bord supérieur du cadre rectangulaire (sous l'arche) = 56 px sur 1092 dans cadre_lectures.webp
+      const wb = fr.querySelector('.rw-mapwrap').getBoundingClientRect();
+      const d = wb.top + wb.height * 56 / 1092 - inf.getBoundingClientRect().top + (parseFloat(getComputedStyle(inf).marginTop) || 0);
       sec.style.setProperty('--rwTop', Math.max(0, Math.round(d)) + 'px');
     };
     set();
