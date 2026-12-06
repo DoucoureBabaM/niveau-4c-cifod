@@ -348,7 +348,7 @@ section.rw-page .rw-info{grid-column:2;grid-row:3;align-self:start;margin-top:0!
 }
 </style>
 <style>[v-cloak]{display:none}
-/* v459 : correction par le Cheikh (lien WhatsApp aller et retour, sans serveur) */
+/* v459 : correction par l’Oustadh (lien WhatsApp aller et retour, sans serveur) */
 .cr-page .fc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .cr-h{display:flex;align-items:center;gap:8px;margin:0;font-family:'Alegreya',serif;font-size:18px;font-weight:600;color:var(--ink)}
 .cr-h::before{content:"";flex:none;width:14px;height:14px;background:var(--gold);clip-path:polygon(50% 0,61% 26%,85% 15%,74% 39%,100% 50%,74% 61%,85% 85%,61% 74%,50% 100%,39% 74%,15% 85%,26% 61%,0 50%,26% 39%,15% 15%,39% 26%)}
@@ -362,7 +362,7 @@ section.rw-page .rw-info{grid-column:2;grid-row:3;align-self:start;margin-top:0!
 .cr-val{text-align:center;font-family:'Alegreya Sans',system-ui,sans-serif;font-size:16px;color:var(--muted);min-width:96px}
 .cr-val b{font-family:'Alegreya',serif;font-size:36px;color:var(--ink)}
 .cr-val small{display:block;font-weight:700;color:var(--gold);font-size:14px;min-height:1.2em}
-.cr-notes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.cr-notes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}@media (max-width:520px){.cr-notes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .cr-n{font-family:'Alegreya Sans',system-ui,sans-serif;text-align:center;padding:8px 2px;border:1px solid var(--gold);border-radius:10px;background:var(--surface);font-size:12.5px;line-height:1.2;color:var(--ink2);min-height:52px}
 .cr-n b{display:block;font-size:17px;color:var(--ink)}
 .cr-n[aria-pressed="true"]{background:var(--gold);color:#FFFBF2;border-color:var(--gold)}.cr-n[aria-pressed="true"] b{color:#FFFBF2}
@@ -1210,14 +1210,14 @@ Mode mémorisation
 <section class="rise im-page cr-page" style="display: flex; flex-direction: column; gap: 22px; width: 100%; max-width: 640px; margin: 0 auto">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h1 style="margin: 0; font-size: 34px; line-height: 1.12">Oustadh me corrige</h1>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty">Fais corriger ta récitation par ton cheikh, sur WhatsApp. Sa note et ses remarques s’enregistrent ici, sur ton téléphone.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty">Fais corriger ta récitation par ton Oustadh, sur WhatsApp. Sa note et ses remarques s’enregistrent ici, sur ton téléphone.</p>
 </div>
 <div class="fc">
 <h2 class="cr-h">Comment ça marche</h2>
 <ol class="cr-steps">
-<li>Choisis la sourate et les versets, puis envoie le message au cheikh sur WhatsApp.</li>
+<li>Choisis la sourate et les versets, puis envoie le message à l’Oustadh sur WhatsApp.</li>
 <li>Dans la même conversation, envoie ta récitation en note vocale.</li>
-<li>Le cheikh touche le lien, écoute, puis te renvoie sa correction par un autre lien.</li>
+<li>L’Oustadh touche le lien, écoute, puis te renvoie sa correction par un autre lien.</li>
 <li>Touche son lien&nbsp;: la note, les règles à revoir et les versets à reprendre s’enregistrent dans «&nbsp;Oustadh me corrige&nbsp;».</li>
 </ol>
 </div>
@@ -1226,14 +1226,14 @@ Mode mémorisation
 <button class="lift btn-a" @click="crPaste" style="min-height: 52px; padding: 0 22px; font-size: 15.5px; font-weight: 700">Coller une correction</button>
 </div>
 <div v-if="crPS" class="fc">
-<label class="cr-form" for="cr-pt">Colle ici le message du cheikh (avec son lien)
+<label class="cr-form" for="cr-pt">Colle ici le message de l’Oustadh (avec son lien)
 <textarea id="cr-pt" class="cr-in" :value="crPT" @input="crPTIn" rows="4" placeholder="https://…#correction&amp;…"></textarea></label>
 <div class="cr-btns"><button class="lift btn-b" @click="crPTOk" style="min-height: 48px; padding: 0 20px; border-radius: 14px; border: 0; background: var(--accent); color: var(--onaccent); font-size: 15.5px; font-weight: 700">Enregistrer</button><button class="lift btn-a" @click="crPTNo" style="min-height: 48px; padding: 0 20px; font-size: 15.5px; font-weight: 700">Annuler</button></div>
-<p class="cr-hint">Sur iPhone, le lien du cheikh s’ouvre parfois dans Safari et non dans l’application&nbsp;: copie-le, puis colle-le ici.</p>
+<p class="cr-hint">Sur iPhone, le lien de l’Oustadh s’ouvre parfois dans Safari et non dans l’application&nbsp;: copie-le, puis colle-le ici.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h2 class="set-h">Mes envois</h2>
-<div v-if="crEmpty" class="emp"><svg class="emp-art" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"></circle><rect x="20" y="20" width="56" height="56" fill="var(--surface3)" stroke="currentColor" stroke-width="1.6"></rect><rect x="20" y="20" width="56" height="56" transform="rotate(45 48 48)" fill="var(--surface3)" stroke="currentColor" stroke-width="1.6"></rect><circle cx="48" cy="48" r="21" fill="var(--surface)" stroke="currentColor" stroke-width="1.2"></circle><g transform="translate(36 36)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path><path d="M12 17.5V21"></path></g></svg><p class="emp-t">Aucune récitation envoyée</p><p class="emp-s">Touche «&nbsp;Nouvelle récitation&nbsp;» pour envoyer ton premier passage au cheikh.</p></div>
+<div v-if="crEmpty" class="emp"><svg class="emp-art" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"></circle><rect x="20" y="20" width="56" height="56" fill="var(--surface3)" stroke="currentColor" stroke-width="1.6"></rect><rect x="20" y="20" width="56" height="56" transform="rotate(45 48 48)" fill="var(--surface3)" stroke="currentColor" stroke-width="1.6"></rect><circle cx="48" cy="48" r="21" fill="var(--surface)" stroke="currentColor" stroke-width="1.2"></circle><g transform="translate(36 36)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0"></path><path d="M12 17.5V21"></path></g></svg><p class="emp-t">Aucune récitation envoyée</p><p class="emp-s">Touche «&nbsp;Nouvelle récitation&nbsp;» pour envoyer ton premier passage à l’Oustadh.</p></div>
 <div v-else style="display: flex; flex-direction: column">
 <button v-for="r in crRows" :key="r.key" class="cr-row" @click="r.open"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Alegreya', serif; font-size: 18px; font-weight: 500">{{r.t}}</span><span class="cr-st" :class="{ok: r.ok}">{{r.st}}</span><span style="font-size: 13px; color: var(--muted)">{{r.when}}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--muted)"><path d="M9 6l6 6-6 6"></path></svg></button>
 </div>
@@ -1245,7 +1245,7 @@ Mode mémorisation
 <section class="rise im-page cr-page" style="display: flex; flex-direction: column; gap: 22px; width: 100%; max-width: 640px; margin: 0 auto">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h1 style="margin: 0; font-size: 34px; line-height: 1.12">Nouvelle récitation</h1>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty">Choisis le passage, puis envoie le message au cheikh. Ta note vocale s’envoie juste après, dans la même conversation.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty">Choisis le passage, puis envoie le message à l’Oustadh. Ta note vocale s’envoie juste après, dans la même conversation.</p>
 </div>
 <div class="fc">
 <h2 class="cr-h">Le passage <em>{{crNCount}}</em></h2>
@@ -1260,16 +1260,20 @@ Mode mémorisation
 <p class="cr-hint" :style="crNWarn ? 'color: var(--red)' : ''">Conseil&nbsp;: de 5 à 10 versets. Un passage court se corrige mieux.</p>
 </div>
 <div class="fc">
-<h2 class="cr-h">Toi et ton cheikh</h2>
+<h2 class="cr-h">Toi et ton Oustadh</h2>
 <label class="cr-form">Ton prénom (facultatif)
 <input class="cr-in" type="text" :value="crNom" @input="crNomIn" maxlength="40" autocomplete="given-name" placeholder="Ex.&nbsp;: Aminata"></label>
-<label class="cr-form">Numéro WhatsApp du cheikh (facultatif)
+<div class="cr-form" role="group" aria-labelledby="cr-niv-l"><span id="cr-niv-l">Ton niveau</span>
+<div class="seg" style="max-width: none"><button v-for="o in crNivOpts" :key="o.v" :aria-pressed="o.on ? 'true' : 'false'" @click="o.go">{{o.v}}</button></div></div>
+<label class="cr-form">Ton centre
+<input class="cr-in" type="text" :value="crCen" @input="crCenIn" maxlength="40" placeholder="Ex.&nbsp;: Yopougon"></label>
+<label class="cr-form">Numéro WhatsApp de l’Oustadh (facultatif)
 <input class="cr-in" type="tel" :value="crTel" @input="crTelIn" maxlength="20" inputmode="tel" placeholder="Ex.&nbsp;: 225 07 00 00 00 00"></label>
 <label class="cr-form">Ton numéro WhatsApp (pour recevoir la correction)
 <input class="cr-in" type="tel" :value="crMoi" @input="crMoiIn" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="Ex.&nbsp;: 225 05 00 00 00 00"></label>
-<p class="cr-hint">Numéros avec l’indicatif du pays, sans le +. Avec ton numéro, le cheikh te renvoie la correction directement dans ta conversation. Sans numéro du cheikh, WhatsApp te laisse choisir la conversation. Ces réglages restent sur ton téléphone.</p>
+<p class="cr-hint">Numéros avec l’indicatif du pays, sans le +. Avec ton numéro, l’Oustadh te renvoie la correction directement dans ta conversation. Sans numéro de l’Oustadh, WhatsApp te laisse choisir la conversation. Ces réglages restent sur ton téléphone.</p>
 </div>
-<div class="cr-btns"><button class="lift btn-b" @click="crSend" style="min-height: 52px; padding: 0 22px; border-radius: 14px; border: 0; background: var(--accent); color: var(--onaccent); font-size: 16px; font-weight: 700">Envoyer au cheikh (WhatsApp)</button></div>
+<div class="cr-btns"><button class="lift btn-b" @click="crSend" style="min-height: 52px; padding: 0 22px; border-radius: 14px; border: 0; background: var(--accent); color: var(--onaccent); font-size: 16px; font-weight: 700">Envoyer à l’Oustadh (WhatsApp)</button></div>
 </section>
 </template>
 
@@ -1283,13 +1287,13 @@ Mode mémorisation
 </div>
 <div v-if="crWait" class="fc">
 <h2 class="cr-h">En attente de correction</h2>
-<p class="cr-hint">Quand le cheikh t’aura répondu, touche son lien dans WhatsApp, ou copie-le et touche «&nbsp;Coller une correction&nbsp;».</p>
+<p class="cr-hint">Quand l’Oustadh t’aura répondu, touche son lien dans WhatsApp, ou copie-le et touche «&nbsp;Coller une correction&nbsp;».</p>
 </div>
 <div v-if="crDone" style="display: flex; flex-direction: column; gap: 22px">
 <div class="fc cr-big"><div class="cr-score">{{crScore}}<small>sur 20</small></div><p><b>{{crMen}}</b>{{crSum}}</p></div>
 <div class="fc">
 <h2 class="cr-h">Règles à revoir</h2>
-<p v-if="crNoRule" class="cr-hint">Le cheikh n’a signalé aucune règle.</p>
+<p v-if="crNoRule" class="cr-hint">L’Oustadh n’a signalé aucune règle.</p>
 <div v-else style="display: flex; flex-direction: column; gap: 10px">
 <p class="cr-hint">Touche une règle pour l’ouvrir dans le lexique&nbsp;›</p>
 <div v-for="f in crFams" :key="f.key" style="display: flex; flex-direction: column; gap: 6px"><p class="cr-sg">{{f.l}}</p><div class="cr-chips"><button v-for="r in f.items" :key="r.key" class="cr-chip on" @click="r.go">{{r.l}}</button></div></div>
@@ -1300,7 +1304,7 @@ Mode mémorisation
 <div class="cr-vs"><div v-for="v in crVsList" :key="v.key" class="cr-v"><span class="cr-num">{{v.n}}</span><span class="cr-lab">Verset {{v.n}}</span><span v-if="v.ok" class="cr-mk ok">Bon ✓</span><span v-if="v.ko" class="cr-mk ko">À reprendre ✗</span><span v-if="v.none" class="cr-st">non noté</span></div></div>
 </div>
 <div v-if="crRem" class="fc">
-<h2 class="cr-h">Remarque du cheikh</h2>
+<h2 class="cr-h">Remarque de l’Oustadh</h2>
 <p class="cr-quote">{{crRem}}<span class="cr-who">Note vocale&nbsp;: dans WhatsApp, s’il en a fait une.</span></p>
 </div>
 <div v-if="crIos" class="fc">
@@ -1315,7 +1319,7 @@ Mode mémorisation
 <button v-if="!crDelAsk" class="lift btn-a" @click="crDelGo" style="min-height: 52px; padding: 0 22px; font-size: 15.5px; font-weight: 700">Supprimer</button>
 </div>
 <div v-if="crPS" class="fc">
-<label class="cr-form" for="cr-pt">Colle ici le message du cheikh (avec son lien)
+<label class="cr-form" for="cr-pt">Colle ici le message de l’Oustadh (avec son lien)
 <textarea id="cr-pt" class="cr-in" :value="crPT" @input="crPTIn" rows="4" placeholder="https://…#correction&amp;…"></textarea></label>
 <div class="cr-btns"><button class="lift btn-b" @click="crPTOk" style="min-height: 48px; padding: 0 20px; border-radius: 14px; border: 0; background: var(--accent); color: var(--onaccent); font-size: 15.5px; font-weight: 700">Enregistrer</button><button class="lift btn-a" @click="crPTNo" style="min-height: 48px; padding: 0 20px; font-size: 15.5px; font-weight: 700">Annuler</button></div>
 </div>
@@ -1334,7 +1338,7 @@ Mode mémorisation
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); text-wrap: pretty">Écoute l’audio dans WhatsApp, puis remplis cette fiche.</p>
 </div>
 <div class="fc">
-<dl class="cr-info"><dt>Élève</dt><dd>{{chkEl}}</dd><dt>Sourate</dt><dd>{{chkSur}}<span v-if="chkAr" class="cr-ar" lang="ar" dir="rtl">{{chkAr}}</span></dd><dt>Versets</dt><dd>{{chkVs}}</dd></dl>
+<dl class="cr-info"><dt>Auditeur</dt><dd>{{chkEl}}</dd><dt>Niveau</dt><dd>{{chkNiv}}</dd><dt>Centre</dt><dd>{{chkCen}}</dd><dt>Sourate</dt><dd>{{chkSur}}<span v-if="chkAr" class="cr-ar" lang="ar" dir="rtl">{{chkAr}}</span></dd><dt>Versets</dt><dd>{{chkVs}}</dd></dl>
 </div>
 <div class="fc">
 <h2 class="cr-h">Note sur 20</h2>
@@ -1365,10 +1369,10 @@ Mode mémorisation
 <textarea id="chk-t" class="cr-in" :value="chkT" @input="chkTIn" maxlength="300" rows="4" placeholder="Ex.&nbsp;: attention à la ghounnah du verset 3."></textarea></label>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; align-items: center">
-<div class="cr-btns"><button class="lift btn-b" @click="chkSend" style="min-height: 52px; padding: 0 22px; border-radius: 14px; border: 0; background: var(--accent); color: var(--onaccent); font-size: 16px; font-weight: 700">Renvoyer à l’élève (WhatsApp)</button><button class="lift btn-a" @click="chkCopy" style="min-height: 52px; padding: 0 22px; font-size: 15.5px; font-weight: 700">Copier le lien</button></div>
-<p v-if="!chkW" class="cr-hint" style="text-align: center">WhatsApp te demandera de choisir la conversation de l’élève&nbsp;: choisis-la, puis touche Envoyer.</p>
+<div class="cr-btns"><button class="lift btn-b" @click="chkSend" style="min-height: 52px; padding: 0 22px; border-radius: 14px; border: 0; background: var(--accent); color: var(--onaccent); font-size: 16px; font-weight: 700">Renvoyer à l’auditeur (WhatsApp)</button><button class="lift btn-a" @click="chkCopy" style="min-height: 52px; padding: 0 22px; font-size: 15.5px; font-weight: 700">Copier le lien</button></div>
+<p v-if="!chkW" class="cr-hint" style="text-align: center">WhatsApp te demandera de choisir la conversation de l’auditeur&nbsp;: choisis-la, puis touche Envoyer.</p>
 <p class="cr-hint" style="text-align: center">Ta note vocale, si tu en fais une, s’envoie à part dans WhatsApp.</p>
-<p v-if="chkSent" class="cr-hint" style="text-align: center; color: var(--goldtext); font-weight: 700">Correction prête. Si WhatsApp ne s’est pas ouvert, copie le lien et envoie-le à l’élève.</p>
+<p v-if="chkSent" class="cr-hint" style="text-align: center; color: var(--goldtext); font-weight: 700">Correction prête. Si WhatsApp ne s’est pas ouvert, copie le lien et envoie-le à l’auditeur.</p>
 </div>
 </section>
 </template>
@@ -1896,7 +1900,7 @@ Mode mémorisation
 <p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">L’application est totalement gratuite et sans aucune publicité. Tes données ne sont ni vendues, ni partagées, ni exploitées&nbsp;: il n’y a aucune monétisation.</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">De plus, elle fonctionne hors ligne (sans connexion internet), sauf l’écoute des récitateurs du Qur’ân&nbsp;: l’audio est alors lu depuis EveryAyah (QuranicAudio pour Hadi Touré), sans qu’aucune donnée personnelle ne leur soit envoyée. L’audio des sourates lues en classe ou à domicile peut aussi être téléchargé et gardé sur ton appareil.</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">Si tu t’enregistres en récitant le Qur’ân, ta voix reste uniquement sur ton appareil (le dernier enregistrement de chaque verset). Elle n’est jamais envoyée, et tu peux l’effacer à tout moment dans Paramètres.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">«&nbsp;Oustadh me corrige&nbsp;» passe uniquement par WhatsApp, sur ton téléphone&nbsp;: le lien envoyé au cheikh ne contient que ton prénom, ton numéro WhatsApp si tu l’as indiqué (pour qu’il te réponde directement), le passage et un numéro d’envoi, et le lien qu’il te renvoie ne contient que sa note, les règles cochées et sa remarque. Aucun serveur ne les reçoit&nbsp;; les corrections restent sur ton appareil.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; text-wrap: pretty">«&nbsp;Oustadh me corrige&nbsp;» passe uniquement par WhatsApp, sur ton téléphone&nbsp;: le lien envoyé à l’Oustadh ne contient que ton prénom, ton niveau, ton centre, ton numéro WhatsApp si tu l’as indiqué (pour qu’il te réponde directement), le passage et un numéro d’envoi, et le lien qu’il te renvoie ne contient que sa note, les règles cochées et sa remarque. Aucun serveur ne les reçoit&nbsp;; les corrections restent sur ton appareil.</p>
 </div>
 <div style="display: flex; justify-content: flex-start"><button class="btn-a" @click="goHome" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Retour à l’accueil</button></div>
 </section>
@@ -1910,7 +1914,7 @@ Mode mémorisation
 </div>
 <article class="feat-sec" style="display: flex; flex-direction: column"><h2 class="set-h">Apprendre</h2><button class="lift" @click="goHome" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 0; background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Fiches de cours</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Les règles des niveaux 4A, 4B et 4C, chapitre par chapitre, d’après Le Viatique du Lecteur. Touche ▶ à côté d’un exemple pour l’entendre.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goComp" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Le Compagnon</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Les invocations prophétiques, à lire et à réviser.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goSearch" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Recherche</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Retrouve une règle, un mot ou une question dans toutes les fiches.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goLex" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Lexique des termes</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Les mots du tadjwîd de 4A, 4B et 4C, de A à Z : nom arabe, définition courte et lien vers la fiche. Filtre par niveau et recherche.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goFl" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Cartes éclair</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Les termes du lexique, une carte à la fois : le terme au recto, son sens au verso. Réponds « Je savais » ou « À revoir », puis revois les cartes ratées.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goProgramme" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Programme de formation</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">La fiche de progression de ton niveau.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button></article>
 <article class="feat-sec" style="display: flex; flex-direction: column"><h2 class="set-h">S’exercer</h2><button class="lift" @click="goHome" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 0; background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Exercices</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">QCM, vrai ou faux, texte à trous et « Remets dans l’ordre », pour chaque chapitre. À la fin, tu peux revoir tes erreurs.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="qzGo" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Trouver la règle dans un verset</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Dix questions sur les sourates lues en classe.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goHome" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Examen blanc</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Sur l’accueil : 20 questions sur tout le niveau, sans correction pendant l’épreuve, une invocation du Compagnon à réciter en bonus (2 points), puis ta note sur 20 et la correction de tes erreurs.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button></article>
-<article class="feat-sec" style="display: flex; flex-direction: column"><h2 class="set-h">Lire le Qur’ân</h2><button class="lift" @click="qGoList" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 0; background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Lecture</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Texte arabe et couleurs du tadjwîd : touche une lettre colorée pour voir sa règle. Sous chaque verset, « Traduction » et « Tafsir » s’ouvrent à la demande. La vue « Mushaf » reprend les pages et les lignes du Mushaf de Médine imprimé.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goCorr" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Oustadh me corrige</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Choisis un passage et envoie-le à ton cheikh sur WhatsApp avec ta note vocale. Il ouvre le lien, donne une note sur 20, coche les règles à revoir et les versets à reprendre, puis te renvoie un lien&nbsp;: la correction s’enregistre ici. Toucher une règle ouvre le lexique.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="qGoList" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Écoute</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Plusieurs récitateurs, vitesse réglable et mots qui s’allument pendant la récitation.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="qGoList" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Ma récitation</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Enregistre-toi, puis compare ta voix à celle du récitateur : à l’oreille (« Comparer ») ou à l’œil (« Courbes »), avec les prolongations trop courtes et les pauses en trop repérées.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="qGoList" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Repères et marque-pages</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Sourates lues en classe, juz et hizb, et marque-pages avec ta note et sa date, tous réunis dans « Mes marque-pages ».</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button></article><article class="feat-sec" style="display: flex; flex-direction: column"><h2 class="set-h">Découvrir</h2><button class="lift" @click="goImams" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 0; background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Les imams de la lecture</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">La chaîne de transmission de Hafs, Warch, Qâloûn et Ad-Doûriy, et la biographie de chaque imam, avec ses sources.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goRiwayat" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Les lectures dans le monde</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Une carte des pays et de la lecture du Qur’ân la plus répandue dans chacun. Touche un pays pour en savoir plus.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goHadith" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Les imams du hadith</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Dans la partie Le Compagnon : Al-Boukhâriy, Mouslim, les auteurs des Sounan, Mâlik et Ahmad, avec leur biographie et leurs sources.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goRihla" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Les voyages des imams du hadith</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Une carte des villes où les imams du hadith sont nés et ont étudié. Choisis un imam pour suivre son itinéraire, étape par étape.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button></article>
+<article class="feat-sec" style="display: flex; flex-direction: column"><h2 class="set-h">Lire le Qur’ân</h2><button class="lift" @click="qGoList" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 0; background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Lecture</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Texte arabe et couleurs du tadjwîd : touche une lettre colorée pour voir sa règle. Sous chaque verset, « Traduction » et « Tafsir » s’ouvrent à la demande. La vue « Mushaf » reprend les pages et les lignes du Mushaf de Médine imprimé.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goCorr" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Oustadh me corrige</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Choisis un passage et envoie-le à ton Oustadh sur WhatsApp avec ta note vocale. Il ouvre le lien, donne une note sur 20, coche les règles à revoir et les versets à reprendre, puis te renvoie un lien&nbsp;: la correction s’enregistre ici. Toucher une règle ouvre le lexique.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="qGoList" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Écoute</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Plusieurs récitateurs, vitesse réglable et mots qui s’allument pendant la récitation.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="qGoList" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Ma récitation</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Enregistre-toi, puis compare ta voix à celle du récitateur : à l’oreille (« Comparer ») ou à l’œil (« Courbes »), avec les prolongations trop courtes et les pauses en trop repérées.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="qGoList" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Repères et marque-pages</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Sourates lues en classe, juz et hizb, et marque-pages avec ta note et sa date, tous réunis dans « Mes marque-pages ».</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button></article><article class="feat-sec" style="display: flex; flex-direction: column"><h2 class="set-h">Découvrir</h2><button class="lift" @click="goImams" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 0; background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Les imams de la lecture</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">La chaîne de transmission de Hafs, Warch, Qâloûn et Ad-Doûriy, et la biographie de chaque imam, avec ses sources.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goRiwayat" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Les lectures dans le monde</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Une carte des pays et de la lecture du Qur’ân la plus répandue dans chacun. Touche un pays pour en savoir plus.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goHadith" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Les imams du hadith</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Dans la partie Le Compagnon : Al-Boukhâriy, Mouslim, les auteurs des Sounan, Mâlik et Ahmad, avec leur biographie et leurs sources.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goRihla" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Les voyages des imams du hadith</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Une carte des villes où les imams du hadith sont nés et ont étudié. Choisis un imam pour suivre son itinéraire, étape par étape.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button></article>
 <article class="feat-sec" style="display: flex; flex-direction: column"><h2 class="set-h">Suivre ma progression</h2><button class="lift" @click="goProgress" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 0; background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Statistiques</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Une étoile à 8 branches qui se remplit au fil de ta progression, tes résultats par chapitre et l’historique de tes exercices. Un médaillon de bronze, d’argent ou d’or par chapitre, selon la part de questions maîtrisées. «&nbsp;Mon temps&nbsp;»&nbsp;: le temps passé sur chaque partie, sur 7, 15 ou 30&nbsp;jours.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="qGoList" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Suivi de lecture</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Sourates lues avec barre de progression, et sourates apprises.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goProgress" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Sauvegarde</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Télécharge tes progrès et retrouve-les sur un autre téléphone.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button></article>
 <article class="feat-sec" style="display: flex; flex-direction: column"><h2 class="set-h">Au quotidien</h2><button class="lift" @click="goHome" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 0; background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Date du jour</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">En haut de l’accueil : la date grégorienne et la date hégirienne, en français et en arabe.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goSettings" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Rappel</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Choisis un rythme (tous les 1 à 7 jours) et une heure : le rappel s’ajoute à l’agenda de ton téléphone.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goHome" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Bon retour</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Après plus de 2 jours d’absence, l’accueil te propose de reprendre ta lecture là où tu l’avais laissée.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button></article><article class="feat-sec" style="display: flex; flex-direction: column"><h2 class="set-h">Personnaliser</h2><button class="lift" @click="goSettings" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 0; background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Affichage</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Thème clair, papier ou sombre (bleu nuit), taille et police du texte arabe, date hégirienne avancée ou retardée d’un jour.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button><button class="lift" @click="goFaq" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 4px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink)"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15.5px; font-weight: 700">Hors connexion</span><span style="font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--muted)">Tout fonctionne sans internet, sauf l’écoute des récitateurs. Pour les sourates lues en classe ou à domicile, tu peux télécharger l’audio.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg></button></article>
 <div style="display: flex; justify-content: flex-start"><button class="btn-a" @click="goHome" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 700">Retour à l’accueil</button></div>
@@ -3941,8 +3945,8 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
-    // v459 : corrections reçues du Cheikh, et lien de correction ouvert depuis WhatsApp
-    try { const rc = localStorage.getItem('waqf-corr'); if (rc) { const c = JSON.parse(rc); if (c && Array.isArray(c.L)) this.setState({ cr: { cfg: Object.assign({ nom: '', tel: '', moi: '' }, c.cfg || {}), L: c.L } }); } } catch (e) {}
+    // v459 : corrections reçues de l’Oustadh, et lien de correction ouvert depuis WhatsApp
+    try { const rc = localStorage.getItem('waqf-corr'); if (rc) { const c = JSON.parse(rc); if (c && Array.isArray(c.L)) this.setState({ cr: { cfg: Object.assign({ nom: '', niv: '', cen: '', tel: '', moi: '' }, c.cfg || {}), L: c.L } }); } } catch (e) {}
     setTimeout(() => this.crHash(), 0);
     window.addEventListener('hashchange', () => this.crHash());
     try {
@@ -4366,11 +4370,11 @@ class Component extends DCLogic {
           'Pour les supprimer : Paramètres, section « Mes récitations enregistrées », puis « Effacer mes enregistrements ». Ils ne font pas partie du fichier de sauvegarde.']]
       ]],
       ['Section Qur’ân', [
-        ['Comment faire corriger ma récitation par mon cheikh ?', [
-          'Accueil, partie « Le Qur’ân », touche « Oustadh me corrige », puis « Nouvelle récitation ». Choisis la sourate et les versets (de 5 à 10, c’est l’idéal), écris ton prénom, ton numéro WhatsApp et celui du cheikh, puis touche « Envoyer au cheikh (WhatsApp) ».',
-          'Dans WhatsApp, ajoute ta note vocale sous le message. Le cheikh touche le lien, donne une note sur 20, coche les règles à revoir et les versets à reprendre, puis te renvoie un lien. Avec ton numéro, ce lien arrive directement dans ta conversation ; sans lui, le cheikh doit choisir ta conversation dans WhatsApp. Touche ce lien : la correction s’enregistre dans « Oustadh me corrige ».']],
-        ['Le lien du cheikh s’ouvre dans Safari et pas dans l’application : que faire ?', [
-          'Sur iPhone, les liens de WhatsApp s’ouvrent dans Safari, qui ne partage pas sa mémoire avec l’application installée. Dans WhatsApp, appuie longuement sur le lien du cheikh et choisis « Copier ». Ouvre l’application, « Oustadh me corrige », touche « Coller une correction », colle le lien et touche « Enregistrer ».',
+        ['Comment faire corriger ma récitation par mon Oustadh ?', [
+          'Accueil, partie « Le Qur’ân », touche « Oustadh me corrige », puis « Nouvelle récitation ». Choisis la sourate et les versets (de 5 à 10, c’est l’idéal), écris ton prénom, choisis ton niveau (4A, 4B ou 4C), indique ton centre, ton numéro WhatsApp et celui de l’Oustadh, puis touche « Envoyer à l’Oustadh (WhatsApp) ».',
+          'Dans WhatsApp, ajoute ta note vocale sous le message. L’Oustadh touche le lien, donne une note sur 20, coche les règles à revoir et les versets à reprendre, puis te renvoie un lien. Avec ton numéro, ce lien arrive directement dans ta conversation ; sans lui, l’Oustadh doit choisir ta conversation dans WhatsApp. Touche ce lien : la correction s’enregistre dans « Oustadh me corrige ».']],
+        ['Le lien de l’Oustadh s’ouvre dans Safari et pas dans l’application : que faire ?', [
+          'Sur iPhone, les liens de WhatsApp s’ouvrent dans Safari, qui ne partage pas sa mémoire avec l’application installée. Dans WhatsApp, appuie longuement sur le lien de l’Oustadh et choisis « Copier ». Ouvre l’application, « Oustadh me corrige », touche « Coller une correction », colle le lien et touche « Enregistrer ».',
           'Si la page s’est déjà ouverte dans Safari, touche « Copier le lien » en bas de la correction, puis colle-le dans l’application de la même façon.']],
         ['Le micro est refusé : comment l’autoriser ?', [
           'Sur iPhone (Safari) : touche « aA » à gauche de l’adresse, puis « Réglages du site web », « Micro » et « Autoriser ». Si l’application est installée : Réglages de l’iPhone, puis Safari (dans « Apps » sur les iPhone récents) et « Micro ».',
@@ -6813,9 +6817,9 @@ class Component extends DCLogic {
     this.setState({ revealed: r });
   }
 
-  // ——— v459 : correction par le Cheikh, sans serveur ———
-  // L’élève envoie sur WhatsApp un lien « #corriger&… » ; le Cheikh remplit la fiche et renvoie un lien « #correction&… »,
-  // que l’élève touche (ou colle) pour l’enregistrer dans « Oustadh me corrige » (clé waqf-corr, sur l’appareil seulement).
+  // ——— v459 : correction par l’Oustadh, sans serveur ———
+  // L’auditeur envoie sur WhatsApp un lien « #corriger&… » ; l’Oustadh remplit la fiche et renvoie un lien « #correction&… »,
+  // que l’auditeur touche (ou colle) pour l’enregistrer dans « Oustadh me corrige » (clé waqf-corr, sur l’appareil seulement).
   crRules() {
     if (this._crR) return this._crR;
     const G = ['Al-Madd Al-Asliyy', 'Al-Madd Al-Far’iyy, suivi du Hamzah', 'Al-Madd Al-Far’iyy, suivi du soukoûn'];
@@ -6844,7 +6848,7 @@ class Component extends DCLogic {
     return (this._crR = { F, G, by });
   }
 
-  crData() { const c = this.S().cr; return c && c.L ? c : { cfg: { nom: '', tel: '', moi: '' }, L: [] }; }
+  crData() { const c = this.S().cr; return c && c.L ? c : { cfg: { nom: '', niv: '', cen: '', tel: '', moi: '' }, L: [] }; }
   crPut(cr) { this.setState({ cr }); try { localStorage.setItem('waqf-corr', JSON.stringify(cr)); } catch (e) {} }
   crBase() { return /^https?:$/.test(location.protocol) ? location.origin + location.pathname : 'https://tadjwiid-cifod.netlify.app/'; }
   crId() { return (Date.now().toString(36).slice(-7) + Math.random().toString(36).slice(2, 7)).slice(0, 12); }
@@ -6855,8 +6859,8 @@ class Component extends DCLogic {
   crList(L) { return L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' et ' + L[L.length - 1]; }
   crIosWeb() { return /iPhone|iPad|iPod/.test(navigator.userAgent) && !(window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)); }
 
-  // Lien du Cheikh (aller) et lien de l’élève (retour). « z=1 » ferme le lien : un signe collé à la fin par WhatsApp ne touche rien d’utile.
-  crLinkChk(it) { const q = new URLSearchParams({ s: it.s, a: it.a, b: it.b, i: it.i }); if (it.e) q.set('e', it.e); const w = it.w || String(this.crData().cfg.moi || '').replace(/\D/g, '').slice(0, 15); if (w) q.set('w', w); q.set('z', '1'); return this.crBase() + '#corriger&' + q.toString(); }
+  // Lien de l’Oustadh (aller) et lien de l’auditeur (retour). « z=1 » ferme le lien : un signe collé à la fin par WhatsApp ne touche rien d’utile.
+  crLinkChk(it) { const q = new URLSearchParams({ s: it.s, a: it.a, b: it.b, i: it.i }); if (it.e) q.set('e', it.e); if (it.l) q.set('l', it.l); if (it.c0) q.set('c', it.c0); const w = it.w || String(this.crData().cfg.moi || '').replace(/\D/g, '').slice(0, 15); if (w) q.set('w', w); q.set('z', '1'); return this.crBase() + '#corriger&' + q.toString(); }
   crLinkCor(it, c) {
     const q = new URLSearchParams({ s: it.s, a: it.a, b: it.b, i: it.i });
     if (it.e) q.set('e', it.e);
@@ -6869,7 +6873,8 @@ class Component extends DCLogic {
     if (![s, a, b].every(Number.isInteger) || s < 1 || s > 114 || a < 1 || b < a || b > 286 || b - a > 29) return null;
     const i = String(p.get('i') || '').toLowerCase();
     const w = String(p.get('w') || '').replace(/\D/g, '');
-    return { s, a, b, i: /^[a-z0-9]{1,12}$/.test(i) ? i : '', e: String(p.get('e') || '').trim().slice(0, 40), w: w.length >= 8 && w.length <= 15 ? w : '', p };
+    const l = String(p.get('l') || '').toUpperCase();
+    return { s, a, b, i: /^[a-z0-9]{1,12}$/.test(i) ? i : '', e: String(p.get('e') || '').trim().slice(0, 40), l: /^4[ABC]$/.test(l) ? l : '', c0: String(p.get('c') || '').trim().slice(0, 40), w: w.length >= 8 && w.length <= 15 ? w : '', p };
   }
 
   // Lien ouvert depuis WhatsApp : adresse « …#corriger&… » ou « …#correction&… »
@@ -6886,7 +6891,7 @@ class Component extends DCLogic {
     if (!o) { this.flash('Ce lien de correction est incomplet.'); return; }
     this.qLoadIndex();
     if (h.indexOf('corriger') === 0) {
-      this.setState({ chk: { s: o.s, a: o.a, b: o.b, i: o.i, e: o.e, w: o.w, n: null, r: [], v: '-'.repeat(o.b - o.a + 1), t: '', open: {}, sent: false } });
+      this.setState({ chk: { s: o.s, a: o.a, b: o.b, i: o.i, e: o.e, l: o.l, c0: o.c0, w: o.w, n: null, r: [], v: '-'.repeat(o.b - o.a + 1), t: '', open: {}, sent: false } });
       this.go('chk');
     } else this.crImport(o);
   }
@@ -6901,7 +6906,7 @@ class Component extends DCLogic {
     const cr = this.crData(), L = cr.L.slice();
     const ix = o.i ? L.findIndex((x) => x.i === o.i) : -1;
     if (ix >= 0 && L[ix].c && L[ix].c.d === d) { this.setState({ crSel: L[ix].i, crDel: '' }); this.go('corrDet'); this.flash('Correction déjà enregistrée.'); return; }
-    const it = { i: o.i || this.crId(), s: o.s, a: o.a, b: o.b, d: ix >= 0 ? L[ix].d : d, e: o.e || (ix >= 0 ? L[ix].e : ''), c };
+    const it = { i: o.i || this.crId(), s: o.s, a: o.a, b: o.b, d: ix >= 0 ? L[ix].d : d, e: o.e || (ix >= 0 ? L[ix].e : ''), l: ix >= 0 ? L[ix].l || '' : '', c0: ix >= 0 ? L[ix].c0 || '' : '', c };
     if (ix >= 0) L.splice(ix, 1);
     L.unshift(it);
     this.crPut(Object.assign({}, cr, { L: L.slice(0, 200) }));
@@ -6921,7 +6926,7 @@ class Component extends DCLogic {
   crTake(t) {
     const m = /#(correction&[^\s]+)/.exec(t || '');
     if (!m) {
-      if (/#corriger&/.test(t || '')) { this.flash('Ce lien sert au cheikh pour te corriger. Attends le lien qu’il te renverra.'); return true; }
+      if (/#corriger&/.test(t || '')) { this.flash('Ce lien sert à l’Oustadh pour te corriger. Attends le lien qu’il te renverra.'); return true; }
       return false;
     }
     this.setState({ crPS: false, crPT: '' });
@@ -6935,7 +6940,7 @@ class Component extends DCLogic {
   }
   crWa(tel, msg) { const u = 'https://wa.me/' + (tel || '') + '?text=' + encodeURIComponent(msg); try { const w = window.open(u, '_blank'); if (!w) location.href = u; } catch (e) { location.href = u; } }
 
-  // Élève : nouvelle récitation à faire corriger
+  // Auditeur : nouvelle récitation à faire corriger
   crNewGo(s, a, b) {
     this.qLoadIndex();
     const L = this._qLast;
@@ -6945,12 +6950,16 @@ class Component extends DCLogic {
   }
   crNv(s) { const q = this._qn && this._qn.s && this._qn.s[s - 1]; return q ? q.nv : 286; }
   crMsg(it) {
-    const hi = 'Assalâmou ’alaykoum Cheikh.' + (it.e ? ' C’est ' + it.e + '.' : '');
+    const hi = 'Assalâmou ’alaykoum Oustadh.' + (it.e ? ' C’est ' + it.e + '.' : '') + (it.l ? ' Niveau ' + it.l + '.' : '') + (it.c0 ? ' Centre : ' + it.c0 + '.' : '');
     return hi + ' Voici ma récitation : sourate ' + this.crSur(it.s) + ' (' + it.s + '), ' + this.crVs(it.a, it.b) + '. Je vous l’envoie en note vocale juste après. Pour me corriger, touchez ce lien : ' + this.crLinkChk(it);
   }
   crSend() {
     const S = this.S(), N = S.crN, cr = this.crData();
-    const it = { i: this.crId(), s: N.s, a: N.a, b: N.b, d: Date.now(), e: (cr.cfg.nom || '').trim().slice(0, 40), w: (cr.cfg.moi || '').replace(/\D/g, '').slice(0, 15), c: null };
+    const niv = cr.cfg.niv || S.level || '', cen = (cr.cfg.cen || '').trim().slice(0, 40);
+    if (!/^4[ABC]$/.test(niv)) { this.flash('Choisis ton niveau : 4A, 4B ou 4C.'); return; }
+    if (!cen) { this.flash('Indique ton centre.'); try { const el = document.querySelector('input[placeholder*="Yopougon"]'); if (el) el.focus(); } catch (e) {} return; }
+    if (!cr.cfg.niv) this.crCfg('niv', niv);
+    const it = { i: this.crId(), s: N.s, a: N.a, b: N.b, d: Date.now(), e: (cr.cfg.nom || '').trim().slice(0, 40), l: niv, c0: cen, w: (cr.cfg.moi || '').replace(/\D/g, '').slice(0, 15), c: null };
     this.crPut(Object.assign({}, cr, { L: [it].concat(cr.L).slice(0, 200) }));
     this.crWa((cr.cfg.tel || '').replace(/\D/g, ''), this.crMsg(it));
     this.setState({ crSel: it.i, crDel: '' });
@@ -6966,7 +6975,7 @@ class Component extends DCLogic {
     this.flash('Envoi supprimé.');
   }
 
-  // Cheikh : fiche de correction
+  // Oustadh : fiche de correction
   chkSet(patch) { this.setState({ chk: Object.assign({}, this.S().chk, patch) }); }
   chkTog(k) {
     const R = this.crRules().by, C = this.S().chk, f = R[k].fam;
@@ -6989,7 +6998,7 @@ class Component extends DCLogic {
     this._chkU = u;
     const msg = 'Correction de ta récitation (sourate ' + this.crSur(C.s) + ', ' + this.crVs(C.a, C.b) + '). Note : ' + c.n + '/20. Touche ce lien pour l’enregistrer dans l’application : ' + u;
     this.chkSet({ sent: true });
-    // Numéro de l’élève dans le lien : WhatsApp ouvre directement sa conversation (sinon il faut la choisir)
+    // Numéro de l’auditeur dans le lien : WhatsApp ouvre directement sa conversation (sinon il faut la choisir)
     this.crWa(C.w || '', msg);
   }
   chkCopy() { const C = this.S().chk; if (C.n == null) { this.flash('Choisis d’abord une note.'); return; } this.crCopy(this._chkU || this.crLinkCor(C, this.chkC())); }
@@ -7001,12 +7010,12 @@ class Component extends DCLogic {
     const o = {
       isCorr: screen === 'corr', isCorrNew: screen === 'corrNew', isCorrDet: screen === 'corrDet', isChk: screen === 'chk',
       goCorr: () => { this.setState({ crPS: false, crDel: '' }); this.qLoadIndex(); this.go('corr'); },
-      crHomeSub: (() => { const w = cr.L.filter((x) => !x.c).length, c = cr.L.filter((x) => x.c).length; return !cr.L.length ? 'Envoie ta récitation au cheikh sur WhatsApp, reçois sa note ici' : (c ? c + (c > 1 ? ' corrections reçues' : ' correction reçue') : 'Aucune correction reçue') + (w ? ', ' + w + ' en attente' : ''); })(),
+      crHomeSub: (() => { const w = cr.L.filter((x) => !x.c).length, c = cr.L.filter((x) => x.c).length; return !cr.L.length ? 'Envoie ta récitation à l’Oustadh sur WhatsApp, reçois sa note ici' : (c ? c + (c > 1 ? ' corrections reçues' : ' correction reçue') : 'Aucune correction reçue') + (w ? ', ' + w + ' en attente' : ''); })(),
       crNewGo: () => this.crNewGo(),
       crPaste: () => this.crPaste(),
       crPS: !!s.crPS, crPT: s.crPT || '',
       crPTIn: (e) => this.setState({ crPT: e.target.value }),
-      crPTOk: () => { if (!this.crTake(this.S().crPT)) this.flash('Aucun lien de correction trouvé. Copie tout le message du cheikh, puis colle-le ici.'); },
+      crPTOk: () => { if (!this.crTake(this.S().crPT)) this.flash('Aucun lien de correction trouvé. Copie tout le message de l’Oustadh, puis colle-le ici.'); },
       crPTNo: () => this.setState({ crPS: false, crPT: '' }),
       crEmpty: !cr.L.length,
       crRows: cr.L.map((x) => ({
@@ -7031,6 +7040,9 @@ class Component extends DCLogic {
         crNom: cr.cfg.nom || '', crTel: cr.cfg.tel || '', crMoi: cr.cfg.moi || '',
         crMoiIn: (e) => this.crCfg('moi', e.target.value.replace(/[^\d+ ]/g, '').slice(0, 20)),
         crNomIn: (e) => this.crCfg('nom', e.target.value.slice(0, 40)),
+        crNivOpts: ['4A', '4B', '4C'].map((k) => ({ v: k, on: (cr.cfg.niv || s.level) === k, go: () => this.crCfg('niv', k) })),
+        crCen: cr.cfg.cen || '',
+        crCenIn: (e) => this.crCfg('cen', e.target.value.slice(0, 40)),
         crTelIn: (e) => this.crCfg('tel', e.target.value.replace(/[^\d+ ]/g, '').slice(0, 20)),
         crSend: () => this.crSend()
       });
@@ -7079,11 +7091,11 @@ class Component extends DCLogic {
     if (screen === 'chk' && s.chk) {
       const C = s.chk, n = C.n;
       Object.assign(o, {
-        chkEl: C.e || 'Non indiqué', chkSur: sur(C.s) + ' (' + C.s + ')', chkAr: qn && qn[C.s - 1] ? qn[C.s - 1].ar : '', chkVs: C.a === C.b ? String(C.a) : C.a + ' à ' + C.b,
+        chkEl: C.e || 'Non indiqué', chkNiv: C.l || 'Non indiqué', chkCen: C.c0 || 'Non indiqué', chkSur: sur(C.s) + ' (' + C.s + ')', chkAr: qn && qn[C.s - 1] ? qn[C.s - 1].ar : '', chkVs: C.a === C.b ? String(C.a) : C.a + ' à ' + C.b,
         chkN: n == null ? '–' : n, chkMen: this.crMention(n),
         chkMinus: () => this.chkSet({ n: n == null ? 10 : Math.max(0, n - 1) }),
         chkPlus: () => this.chkSet({ n: n == null ? 10 : Math.min(20, n + 1) }),
-        chkQuick: [[8, 'À revoir'], [10, 'Passable'], [12, 'Assez bien'], [14, 'Bien'], [17, 'Très bien']].map((q) => ({ key: q[0], n: q[0], l: q[1], on: n === q[0], go: () => this.chkSet({ n: q[0] }) })),
+        chkQuick: [[8, 'À revoir'], [10, 'Passable'], [12, 'Assez bien'], [14, 'Bien'], [16, 'Très bien'], [18, 'Excellent']].map((q) => ({ key: q[0], n: q[0], l: q[1], on: n === q[0], go: () => this.chkSet({ n: q[0] }) })),
         chkFams: R.F.map((f) => {
           const sel = C.r.filter((k) => R.by[k].fam === f.k), subs = f.s || [];
           const cnt = !subs.length ? '' : sel.includes(f.k) ? 'toute' : sel.length ? sel.length + ' / ' + subs.length : String(subs.length);

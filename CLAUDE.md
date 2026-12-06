@@ -32,7 +32,7 @@ PWA française de révision des règles de tadjwîd du CIFOD, niveaux 4A, 4B et 
 - Thème sombre bleu nuit (`bg #0E1424`, or `#D8B460`). Cadres crème et parchemin gardent leurs couleurs claires en sombre (texte encre fixe).
 - Carte « Application » : Installer, Fonctionnalités, Questions fréquentes, À propos, Partager, Confidentialité, Sources.
 - Bouton Retour dans une sourate : masqué si on vient de la liste, gardé sinon.
-- « Oustadh me corrige » (v459-461) : correction par le Cheikh sans serveur, aller-retour par liens WhatsApp (`#corriger&…`, `#correction&…`, `z=1` en fin), stockage `waqf-corr`, hors sauvegarde. Store IndexedDB `oustadh` créé (version 2) mais inutilisé.
+- « Oustadh me corrige » (v459-461, v476) : correction par l'Oustadh sans serveur (mots « Oustadh » et « auditeur », pas cheikh ni élève ; l'auditeur indique niveau et centre), aller-retour par liens WhatsApp (`#corriger&…`, `#correction&…`, `z=1` en fin), stockage `waqf-corr`, hors sauvegarde. Store IndexedDB `oustadh` créé (version 2) mais inutilisé.
 
 ## Style de l'interface
 - Boutons :
@@ -59,6 +59,7 @@ PWA française de révision des règles de tadjwîd du CIFOD, niveaux 4A, 4B et 
 
 ## Version courante
 - En ligne (GitHub et Netlify) : **v475** (commit `9a9353e`, `CACHE = 'niveau4c-v475-2026-12-05'`, vérifié en ligne).
+- v476 : en local, pas encore poussée (Oustadh/auditeur, notes 16 et 18, niveau et centre).
 - Ajouter ici chaque nouvelle version en une ligne : d'abord « en local, pas encore poussée », puis le commit une fois poussée. Le détail va dans `HISTORIQUE.md`.
 
 ## Règles de travail
