@@ -58,8 +58,7 @@ PWA française de révision des règles de tadjwîd du CIFOD, niveaux 4A, 4B et 
 - petite-vue : pas de `<template v-for>` dans un `<template v-if>` (plante au retrait) ; utiliser des `div`.
 
 ## Version courante
-- En ligne (GitHub et Netlify) : **v475** (commit `9a9353e`, `CACHE = 'niveau4c-v475-2026-12-05'`, vérifié en ligne).
-- v476 : en local, pas encore poussée (Oustadh/auditeur, notes 16 et 18, niveau et centre).
+- En ligne (GitHub et Netlify) : **v476** (commit `1c06890`, `CACHE = 'niveau4c-v476-2026-12-06'`, vérifié en ligne).
 - Ajouter ici chaque nouvelle version en une ligne : d'abord « en local, pas encore poussée », puis le commit une fois poussée. Le détail va dans `HISTORIQUE.md`.
 
 ## Règles de travail
