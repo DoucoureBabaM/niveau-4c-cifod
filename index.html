@@ -1341,10 +1341,8 @@ Mode mémorisation
 <dl class="cr-info"><dt>Auditeur</dt><dd>{{chkEl}}</dd><dt>Niveau</dt><dd>{{chkNiv}}</dd><dt>Centre</dt><dd>{{chkCen}}</dd><dt>Sourate</dt><dd>{{chkSur}}<span v-if="chkAr" class="cr-ar" lang="ar" dir="rtl">{{chkAr}}</span></dd><dt>Versets</dt><dd>{{chkVs}}</dd></dl>
 </div>
 <div class="fc">
-<h2 class="cr-h">Note sur 20</h2>
-<div class="cr-stp"><button class="cr-pm" @click="chkMinus" aria-label="Retirer un point">−</button><div class="cr-val" aria-live="polite"><b>{{chkN}}</b> / 20<small>{{chkMen}}</small></div><button class="cr-pm" @click="chkPlus" aria-label="Ajouter un point">+</button></div>
-<div class="cr-notes"><button v-for="q in chkQuick" :key="q.key" class="cr-n" :aria-pressed="q.on ? 'true' : 'false'" @click="q.go"><b>{{q.n}}</b>{{q.l}}</button></div>
-<p class="cr-hint">− et + pour régler au point près, ou touche une note rapide.</p>
+<h2 class="cr-h">Verset par verset</h2>
+<div class="cr-vs"><div v-for="v in chkVsList" :key="v.key" class="cr-v"><span class="cr-num">{{v.n}}</span><span class="cr-lab">Verset {{v.n}}</span><span class="cr-tg"><button class="ok" :aria-pressed="v.ok ? 'true' : 'false'" @click="v.setOk" :aria-label="'Verset ' + v.n + ' bon'">✓ Bon</button><button class="ko" :aria-pressed="v.ko ? 'true' : 'false'" @click="v.setKo" :aria-label="'Verset ' + v.n + ' à reprendre'">✗</button></span></div></div>
 </div>
 <div class="fc">
 <h2 class="cr-h">Règles à revoir</h2>
@@ -1360,9 +1358,11 @@ Mode mémorisation
 </div>
 </div>
 </div>
-<div class="fc">
-<h2 class="cr-h">Verset par verset</h2>
-<div class="cr-vs"><div v-for="v in chkVsList" :key="v.key" class="cr-v"><span class="cr-num">{{v.n}}</span><span class="cr-lab">Verset {{v.n}}</span><span class="cr-tg"><button class="ok" :aria-pressed="v.ok ? 'true' : 'false'" @click="v.setOk" :aria-label="'Verset ' + v.n + ' bon'">✓ Bon</button><button class="ko" :aria-pressed="v.ko ? 'true' : 'false'" @click="v.setKo" :aria-label="'Verset ' + v.n + ' à reprendre'">✗</button></span></div></div>
+<div class="fc" id="chk-note">
+<h2 class="cr-h">Note sur 20</h2>
+<div class="cr-stp"><button class="cr-pm" @click="chkMinus" aria-label="Retirer un point">−</button><div class="cr-val" aria-live="polite"><b>{{chkN}}</b> / 20<small>{{chkMen}}</small></div><button class="cr-pm" @click="chkPlus" aria-label="Ajouter un point">+</button></div>
+<div class="cr-notes"><button v-for="q in chkQuick" :key="q.key" class="cr-n" :aria-pressed="q.on ? 'true' : 'false'" @click="q.go"><b>{{q.n}}</b>{{q.l}}</button></div>
+<p class="cr-hint">− et + pour régler au point près, ou touche une note rapide.</p>
 </div>
 <div class="fc">
 <label class="cr-form" for="chk-t"><span class="cr-h">Remarque facultative <em>{{chkTLeft}}</em></span>
@@ -6993,7 +6993,7 @@ class Component extends DCLogic {
   chkC() { const C = this.S().chk; return { n: C.n, r: C.r, v: C.v, t: (C.t || '').trim().slice(0, 300), d: Date.now() }; }
   chkSend() {
     const C = this.S().chk;
-    if (C.n == null) { this.flash('Choisis d’abord une note.'); return; }
+    if (C.n == null) { this.flash('Choisis d’abord une note.'); try { const el = document.getElementById('chk-note'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} return; }
     const c = this.chkC(), u = this.crLinkCor(C, c);
     this._chkU = u;
     const msg = 'Correction de ta récitation (sourate ' + this.crSur(C.s) + ', ' + this.crVs(C.a, C.b) + '). Note : ' + c.n + '/20. Touche ce lien pour l’enregistrer dans l’application : ' + u;
@@ -7001,7 +7001,7 @@ class Component extends DCLogic {
     // Numéro de l’auditeur dans le lien : WhatsApp ouvre directement sa conversation (sinon il faut la choisir)
     this.crWa(C.w || '', msg);
   }
-  chkCopy() { const C = this.S().chk; if (C.n == null) { this.flash('Choisis d’abord une note.'); return; } this.crCopy(this._chkU || this.crLinkCor(C, this.chkC())); }
+  chkCopy() { const C = this.S().chk; if (C.n == null) { this.flash('Choisis d’abord une note.'); try { const el = document.getElementById('chk-note'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} return; } this.crCopy(this._chkU || this.crLinkCor(C, this.chkC())); }
 
   crVals(s, screen) {
     const cr = this.crData(), R = this.crRules();
